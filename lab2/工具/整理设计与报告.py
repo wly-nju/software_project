@@ -4,7 +4,12 @@ import json,re,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 BASELINE='ad83340e2cab6b91488b7a5732da7141c9088e41'
 def write(name,text):
-    p=ROOT/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8')
+    p=ROOT/name
+    state=ROOT/'过程记录/交付状态.json'
+    if state.exists() and p.exists() and json.loads(state.read_text(encoding='utf-8')).get('stage')=='人工审查保留版':
+        print('Skip reviewed file:',name)
+        return
+    p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8')
 screens=json.loads((ROOT/'UI界面/界面目录.json').read_text(encoding='utf-8'))
 screens.append(dict(id='29_locked',title='转赠待接收状态',module='M04/M07',role='参与者',mobile=True,desc='票据锁定时明确禁止退票、核销和再次转赠；撤回后恢复有效状态。',req=['REQ-027','REQ-039']))
 uml=json.loads((ROOT/'UML/目录.json').read_text(encoding='utf-8'))
@@ -290,7 +295,8 @@ body+=table(['原稿问题','修改与原因'],[
 body+=para('上述修改为AI对自己输出的核对和优化，不计作本人已完成的人工审查。本人应结合原始需求、课程范围和后续实现能力，判断是否接受集中状态维护、场次锁、离线风险提示与管理流程，记录真实的保留或修改理由，并用Git保留前后差异。原始快照、设计源文件及检查结果在工作目录中保留。')
 body+=sub('已开展的人工审查与局部修订')
 body+=para('2026年11月13日本人对范围与角色权限摘要反馈“基本正确”，按HREV-001保留。2026年11月17日本人明确表示“可以保留主订单和子订单的结构，并描绘出支付与订单的关联”，形成HREV-002。AI此前核对发现接口已包含订单号，但05号类图及数据说明未明确表达支付归属；本人采纳这项补充，由AI修改源文件并同步图文。')
-body+=para('本次保留一个主订单组合1～4张子票的结构，增加Payment.orderId及Order与Payment的关联，明确每条流水只属于一个订单、主订单可以保留多条历史流水。历史数量不代表可重复出票，结果仍需按订单当前状态及流水唯一性处理。这落实REQ-013和REQ-031的订单支付核对与追溯要求。原AI稿对照提交为10c1e471049ea09faf5c4a46a4e503036fcce7e1，本轮修改前提交为a37ad0a32592e3384a76755ca6dc6837962860cb；新修订提交编号待本人保存后记录。本次意见仅覆盖主子订单和支付关联，其他架构、并发及界面设计继续审查。')
+body+=para('本次保留一个主订单组合1～4张子票的结构，增加Payment.orderId及Order与Payment的关联，明确每条流水只属于一个订单、主订单可以保留多条历史流水。历史数量不代表可重复出票，结果仍需按订单当前状态及流水唯一性处理。这落实REQ-013和REQ-031的订单支付核对与追溯要求。原AI稿对照提交为10c1e471049ea09faf5c4a46a4e503036fcce7e1，该轮修订已保存为提交5af14adb0362815e7c63e83cac9b45109fd22e45。HREV-002意见仅覆盖主子订单和支付关联，后续审查进展如下。')
+body+=para('2026年11月28日本人对单体部署、模块分工及通知表达反馈“都保留，没有问题”，记录为HREV-003，保留一个后端、MySQL和11模块分工。M04统一更新票据资格，M05～M08各自维护业务规则，应用用例协调事务。现有组件图的DB到M09箭头按已提交事件数据流保留，实际由M09提交后读取事件；关键审计仍与业务同事务。本次只记录实际保留意见，状态、异常、界面和质量验收继续审查。')
 body+=sub('辅助工具的作用与局限')+para('AI适合将长需求映射成模块、初步列出实体和冲突、生成PlantUML及重复界面骨架，并帮助检查编号和产物配对。局限是图能渲染不代表业务正确，界面可点击不代表接口存在，合理的技术选择也不能替代性能实测。尤其容易把待确认参数补成常识，或把组织者和管理员权限混用，因此需要保留来源和状态。')
 body+=sub('可否让人只做检查校对')+para('可建立“冻结需求及未决项→AI生成带编号设计→自动检查覆盖、语法和界面→人检查业务取舍、权限、异常与成本→AI按意见修改→再次检查→Git保存可比版本”的流程。人能减少重复绘图和排版，但不能只做文字校对：目标冲突、风险接受、未决规则和实现成本仍须由人决定。自动检查能帮助定位问题，不能代替客户确认，也不能生成并不存在的人测和人工修改记录。')
 body+=page()+sec('实验总结与审查交接')

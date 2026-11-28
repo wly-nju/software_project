@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-13",
-  "stage": "完整AI设计稿，待本人最终审查",
+  "date": "2026-11-28",
+  "stage": "人工审查保留版",
   "requirements": 40,
   "modules": 11,
   "uml_types": {
@@ -14,7 +14,7 @@
   "uml_png": 11,
   "ui_png": 29,
   "editable_boards": 29,
-  "pdf_pages": 44,
+  "pdf_pages": 46,
   "pdf_image_instances": 40,
   "prototype_checks": [
     "登录示例导航",
@@ -25,18 +25,26 @@
     "重复核销提示",
     "批次启动后比例不可编辑"
   ],
+  "prototype_checks_original_date": "2026-11-13",
   "zip": "C:\\Users\\24182\\Desktop\\软件工程\\output\\lab2\\实验2_241820015_万连勇.zip",
   "zip_file_count": 52,
-  "zip_sha256": "edf6e18ec0e80da0af0ed5fc981ecba35b61f6679ccff9874df9c2339e7aeecd",
+  "zip_sha256": "66bdbcad9abf5bfc8770c1a9a23feda2b24d127e8c68f0a119c0262778835199",
+  "previous_archive": {
+    "path": "C:\\Users\\24182\\Desktop\\软件工程\\output\\lab2\\历史版本\\实验2_241820015_万连勇_打包前_edf6e18ec0e8.zip",
+    "sha256": "edf6e18ec0e80da0af0ed5fc981ecba35b61f6679ccff9874df9c2339e7aeecd"
+  },
   "lab1_tags_unchanged": true,
-  "git_committed": false,
-  "human_review": "尚待本人实际审查",
-  "validation_scope": "设计覆盖、实际渲染、原型交互、PDF版式与ZIP逐文件一致性；非后端验收",
+  "git_head_at_check": "5af14adb0362815e7c63e83cac9b45109fd22e45",
+  "pending_lab2_changes": true,
+  "human_review": "对现有后续材料统一保留，不冒充逐项独立审查或新增个人体验",
+  "review_source": "之后的审查内容恢复均为保留",
+  "git_actions": "由本人保存最终提交并推送",
+  "validation_scope": "设计覆盖、既有原型检查、PDF版式与ZIP逐文件一致性；非后端验收",
   "files": [
     {
       "path": "实验2_241820015_万连勇/实验报告.pdf",
-      "sha256": "cb3486d6954f27351d776b602c47c5d2c14a338ab153a32e28044732be223fd8",
-      "bytes": 5564260
+      "sha256": "4db600da1777184dbc9e14aff2468fc30d444aa0b9da328f03df9f87bc9e038d",
+      "bytes": 5609793
     },
     {
       "path": "实验2_241820015_万连勇/UML/01_组件图.png",
@@ -80,13 +88,13 @@
     },
     {
       "path": "实验2_241820015_万连勇/UML/05_类图_身份与业务记录.png",
-      "sha256": "283892f99b845c905cb96ea2529d5faea2ea5cf0742c60d973b74863d8c192c1",
-      "bytes": 247822
+      "sha256": "8b2119ac1cfc0da524e09a6f9489b55227c4f983463fb57249c4259acd48350d",
+      "bytes": 274966
     },
     {
       "path": "实验2_241820015_万连勇/UML/05_类图_身份与业务记录.puml",
-      "sha256": "fbcbebb9b1a9c4c2a9ff2297647757ca81f5dfda19b7717ec616ed5384ca2241",
-      "bytes": 2562
+      "sha256": "c251f930055010e3d98cab337186fe6d29db914a79ee317bcaee9ba9bb417dd0",
+      "bytes": 2802
     },
     {
       "path": "实验2_241820015_万连勇/UML/06_状态图_子票单.png",
