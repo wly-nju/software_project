@@ -1,0 +1,54 @@
+实验三工程搭建核验
+日期：2026-11-28
+阶段：工程骨架。尚未实现报名购票等业务，不表示达到完整实验三或超过1500行要求。
+
+环境：
+- Windows，Python 3.11.9，Tk 8.6.12。
+- 工程独立环境：lab3/code/.venv；安装包验证环境：lab3/code/.verify-venv。
+- SQLAlchemy 2.0.58、PyMySQL 1.2.4、pytest 8.4.2、Pylint 4.1.4、build 1.6.1。
+- 精确依赖见code/requirements.lock；pip check返回No broken requirements found。
+
+源代码检查：
+执行code/scripts/check.ps1，退出码0，依次执行：
+1. .venv/Scripts/python.exe -m pytest
+   collected 10 items
+   tests/test_cli.py：2项通过
+   tests/test_config.py：8项通过（含4组端口边界参数）
+   10 passed in 0.47s
+2. .venv/Scripts/python.exe -m pylint src/ticketing tests
+   Your code has been rated at 10.00/10
+3. .venv/Scripts/python.exe -m compileall -q src
+   无报错，退出码0。
+
+首次风格检查的实际反馈及处理：
+- C0123 unidiomatic-typecheck：两处type(x) is not int判断；改用isinstance，并显式排除bool，继续保持端口和超时范围检查。
+- R0901 too-many-ancestors：桌面壳继承ttk.Frame造成8层祖先；改为组合ttk.Frame，不放宽全局阈值。
+- 首次评分9.86/10；调整后复查10.00/10。未人为制造错误。
+
+启动检查：
+- 开发环境doctor命令正常返回环境信息，退出码0。
+- 开发环境gui --smoke-test返回GUI_SMOKE_OK，Tk窗口及基础控件初始化成功，退出码0。
+- 这里只检查窗口初始化，不表示业务页面或交互已验收。
+
+构建及独立安装：
+- 执行code/scripts/build.ps1，标准隔离构建完成源码包及wheel，退出码0。
+- 检查初次源码包发现缺少示例配置和初始化SQL；补充MANIFEST.in后重新构建。
+- 新建独立.verify-venv，实际安装dist/ticketing_lab3-0.1.0-py3-none-any.whl及运行时依赖。
+- 从code/artifacts/install-smoke目录运行，清除PYTHONPATH影响，确认模块来自.verify-venv/Lib/site-packages，不依赖src目录。
+- 安装包版本入口、doctor、隐藏窗口初始化、缺少配置的错误退出、依赖一致性检查均符合预期。
+- 对比wheel内所有.py与工作区文件相同；源码包包含示例配置、初始化SQL、检查/构建脚本及依赖锁文件。
+- 两类构建包均排除了config.local.toml、*.local.sql及虚拟环境。
+- 逐项命令、真实输出、退出码及产物SHA-256见installation-checks.json。
+
+数据库状态：
+- 已确认127.0.0.1:3306返回有效MySQL协议握手；本次只读检查需要本地网络访问权限。
+- 用户尚未创建专用库和账号，已准备bootstrap.example.sql及操作说明。
+- config.local.toml、bootstrap.local.sql已准备本地占位副本，未覆盖既有用户配置。
+- 应用拒绝占位密码并返回退出码2，此结果属于预期配置拦截，不能写成数据库连接成功。
+- 尚未执行管理员建库、应用账号认证、业务表创建、事务或并发验收。
+
+版本与隐私检查：
+- 工作建立在实验二完成提交b443b56659411db7806e771e7f78048fab1ee30a上。
+- 当前新增范围为lab3；实验一、实验二已有文件未修改。
+- git check-ignore确认config.local.toml、sql/bootstrap.local.sql、.venv均已忽略。
+- 尚未替用户创建提交、标签或推送；由用户检查后保存Git版本。

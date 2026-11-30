@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-28",
+  "stage": "scaffold only; business workflows not implemented",
+  "python": "3.11.9",
+  "installation_checks": [
+    {
+      "label": "installed-console-version",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\ticketing.exe",
+        "--version"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "0.1.0\n",
+      "stderr": ""
+    },
+    {
+      "label": "installed-module-location",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-c",
+        "import ticketing; print(ticketing.__file__)"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Lib\\site-packages\\ticketing\\__init__.py\n",
+      "stderr": ""
+    },
+    {
+      "label": "installed-doctor",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "doctor"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "{\n  \"python\": \"3.11.9\",\n  \"python_supported\": true,\n  \"platform\": \"Windows\",\n  \"packages\": {\n    \"SQLAlchemy\": \"2.0.58\",\n    \"PyMySQL\": \"1.2.4\",\n    \"pytest\": null,\n    \"pylint\": null,\n    \"build\": null\n  },\n  \"stage\": \"工程骨架，业务功能尚未实现\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "installed-hidden-gui",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "GUI_SMOKE_OK: Tk窗口和基础控件初始化成功。\n",
+      "stderr": ""
+    },
+    {
+      "label": "installed-missing-config",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "db-check"
+      ],
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "stdout": "{\"ok\": false, \"message\": \"缺少本地配置，请复制config.example.toml为config.local.toml。\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "installed-dependency-consistency",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    },
+    {
+      "label": "development-placeholder-config-rejected",
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--config",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\config.local.toml",
+        "db-check"
+      ],
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "stdout": "{\"ok\": false, \"message\": \"请在本地配置中填写实际数据库密码。\"}\n",
+      "stderr": ""
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "ticketing_lab3-0.1.0-py3-none-any.whl",
+      "bytes": 10792,
+      "sha256": "6c63643b0be8a3391693fcca05815b43ad55f03b3ad5942c48001f682d7b7345"
+    },
+    {
+      "name": "ticketing_lab3-0.1.0.tar.gz",
+      "bytes": 14181,
+      "sha256": "ac1d118d6c7f4f8b83d6a8bbfb1d3387aa1dcbf9badde219f606db576108df7e"
+    }
+  ],
+  "wheel_source_matches_worktree": true,
+  "sdist_examples_and_scripts_present": true,
+  "private_config_excluded_from_artifacts": true,
+  "database_authentication": "NOT RUN: user has not created dedicated database/account; initialization scripts prepared"
+}

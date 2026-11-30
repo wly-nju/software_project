@@ -1,0 +1,14 @@
+code/.venv/
+code/.verify-venv/
+code/build/
+code/dist/
+code/src/*.egg-info/
+**/__pycache__/
+**/.pytest_cache/
+**/.coverage
+**/*.pyc
+code/config.local.toml
+code/.env
+code/sql/*.local.sql
+code/artifacts/
+**/pylint.log

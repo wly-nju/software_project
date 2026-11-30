@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel>=0.45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticketing-lab3"
+version = "0.1.0"
+description = "Course prototype for event ticketing and registration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "SQLAlchemy>=2.0.48,<2.1",
+  "PyMySQL[rsa]>=1.1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "pylint>=3.3,<5",
+  "build>=1.2,<2",
+  "wheel>=0.45",
+]
+
+[project.scripts]
+ticketing = "ticketing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.pylint.main]
+py-version = "3.11"
+source-roots = ["src"]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.reports]
+fail-under = 9.0
+
+[tool.pylint.design]
+max-args = 6
+max-positional-arguments = 6

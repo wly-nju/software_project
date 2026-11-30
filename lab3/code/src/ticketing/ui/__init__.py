@@ -1,0 +1,1 @@
+"""Tkinter desktop entry point."""

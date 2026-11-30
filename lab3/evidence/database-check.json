@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "ok": true,
+  "server_version": "8.0.43",
+  "database_name": "ticketing_lab3",
+  "authenticated_account": "ticketing_lab3@127.0.0.1",
+  "configured_username": "ticketing_lab3",
+  "character_set": "utf8mb4",
+  "collation": "utf8mb4_unicode_ci",
+  "table_count": 0,
+  "checks_are_read_only": true,
+  "password_recorded": false,
+  "business_schema_initialized": false,
+  "note": "Application authentication verified; business tables and workflows are not implemented in this scaffold."
+}

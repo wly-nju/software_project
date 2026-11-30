@@ -1,0 +1,9 @@
+# Copy to config.local.toml and enter a dedicated local database account.
+# config.local.toml is ignored by Git. Do not put real passwords in this example.
+[database]
+host = "127.0.0.1"
+port = 3306
+name = "ticketing_lab3"
+user = "ticketing_lab3"
+password = "CHANGE_ME_LOCALLY"
+connect_timeout = 5
