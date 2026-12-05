@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-30",
+  "version": "0.2.0",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\ticketing.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "0.2.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-c",
+        "import ticketing; print(ticketing.__file__)"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Lib\\site-packages\\ticketing\\__init__.py\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"python\": \"3.11.9\",\n  \"python_supported\": true,\n  \"platform\": \"Windows\",\n  \"packages\": {\n    \"SQLAlchemy\": \"2.0.58\",\n    \"PyMySQL\": \"1.2.4\",\n    \"pytest\": null,\n    \"pylint\": null,\n    \"build\": null\n  },\n  \"stage\": \"基础领域类与数据库结构已提供，完整业务流程尚未实现\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "stdout": "GUI_SMOKE_OK: Tk窗口和基础控件初始化成功。\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "schema-export",
+        "--output",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts\\foundation-install\\schema.sql"
+      ],
+      "exit_code": 0,
+      "stdout": "SQL_EXPORTED\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--config",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\config.local.toml",
+        "schema-status"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ok\": true, \"initialized\": true, \"revision\": 1, \"tables\": [\"active_claims\", \"audit_logs\", \"credentials\", \"events\", \"identities\", \"orders\", \"payments\", \"role_grants\", \"schema_revisions\", \"session_seats\", \"session_zones\", \"sessions\", \"ticket_types\", \"tickets\", \"user_spectators\", \"users\"], \"missing_tables\": [], \"signature_matches\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "wheel_python_matches_source": true,
+  "sdist_includes_foundation_sql_and_tests": true,
+  "private_config_excluded": true,
+  "installed_sql_matches_source": true,
+  "artifacts": [
+    {
+      "name": "ticketing_lab3-0.2.0-py3-none-any.whl",
+      "bytes": 26914,
+      "sha256": "113dda3488c47f6ac317cf3b05cd6ca17ef11f8dcf8b67213501c15607773f88"
+    },
+    {
+      "name": "ticketing_lab3-0.2.0.tar.gz",
+      "bytes": 37215,
+      "sha256": "8fe1012300ac1c295a4c1a64e86625b9ff41353647e2d3d3421d25581ab8b633"
+    }
+  ]
+}

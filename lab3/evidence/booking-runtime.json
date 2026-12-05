@@ -1,0 +1,198 @@
+{
+  "date": "2026-11-30",
+  "version": "0.4.0",
+  "installed_checks": [
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--force-reinstall",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\dist\\ticketing_lab3-0.4.0-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "stdout": "Processing c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\dist\\ticketing_lab3-0.4.0-py3-none-any.whl\nInstalling collected packages: ticketing-lab3\n  Attempting uninstall: ticketing-lab3\n    Found existing installation: ticketing-lab3 0.3.0\n    Uninstalling ticketing-lab3-0.3.0:\n      Successfully uninstalled ticketing-lab3-0.3.0\nSuccessfully installed ticketing-lab3-0.4.0\n",
+      "stderr": "\n[notice] A new release of pip is available: 24.0 -> 26.3\n[notice] To update, run: C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "0.4.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-c",
+        "import ticketing; from pathlib import Path; p=Path(ticketing.__file__); assert 'site-packages' in p.parts; print(p)"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Lib\\site-packages\\ticketing\\__init__.py\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: __main__.py [-h] [--version] [--config CONFIG]\n                   {doctor,db-check,schema-init,schema-status,schema-upgrade,init-security,init-admin,schema-export,gui}\n                   ...\n\n票遇 · 实验三工程\n\npositional arguments:\n  {doctor,db-check,schema-init,schema-status,schema-upgrade,init-security,init-admin,schema-export,gui}\n    doctor              检查Python及依赖，不读取数据库密码\n    db-check            读取本地配置并执行只读数据库检查\n    schema-init         在空实验库建立基础表；匹配版本可重复执行\n    schema-status       只读查看基础表和版本标记\n    schema-upgrade      保留原有数据，增量升级已核验的基础结构\n    init-security       生成本机私有密钥并绑定指纹，不显示密钥\n    init-admin          本机首次预置管理员；交互输入密码\n    schema-export       导出供审查的MySQL建表SQL，不连接数据库\n    gui                 启动桌面工程壳\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n  --config CONFIG\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"python\": \"3.11.9\",\n  \"python_supported\": true,\n  \"platform\": \"Windows\",\n  \"packages\": {\n    \"SQLAlchemy\": \"2.0.58\",\n    \"PyMySQL\": \"1.2.4\",\n    \"pytest\": null,\n    \"pylint\": null,\n    \"build\": null\n  },\n  \"stage\": \"已提供整单下单、占位、模拟支付和超时处理；候补及常规退票检票尚待实现\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "stdout": "GUI_SMOKE_OK: 登录、活动、下单、支付、授权和消息页面初始化成功。\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "schema-export",
+        "--output",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts\\booking-install\\schema.sql"
+      ],
+      "exit_code": 0,
+      "stdout": "SQL_EXPORTED\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-c",
+        "\nfrom pathlib import Path\nimport sys, time\nimport tkinter as tk\nfrom ticketing.ui.workbench import Workbench\nroot = tk.Tk()\nroot.withdraw()\napp = Workbench(root, Path(sys.argv[1]))\ntry:\n    app.connect()\n    deadline = time.monotonic() + 18\n    while time.monotonic() < deadline:\n        root.update()\n        if app.publisher is not None:\n            app.publisher.stop()\n        if not app.runner.busy:\n            break\n        time.sleep(0.01)\n    assert app._services is not None and not app.runner.busy, app.status.get()\n    print('LIVE_GUI_CONNECTED: hidden desktop, verified original keys, real database; scheduler stopped before first scan')\nfinally:\n    app.close()\n",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\config.local.toml"
+      ],
+      "exit_code": 0,
+      "stdout": "LIVE_GUI_CONNECTED: hidden desktop, verified original keys, real database; scheduler stopped before first scan\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--config",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\config.local.toml",
+        "schema-status"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ok\": true, \"initialized\": true, \"revision\": 2, \"tables\": [\"active_claims\", \"audit_logs\", \"credentials\", \"events\", \"identities\", \"notifications\", \"orders\", \"payment_results\", \"payments\", \"refunds\", \"role_grants\", \"schema_revisions\", \"security_bindings\", \"session_seats\", \"session_zones\", \"sessions\", \"ticket_types\", \"tickets\", \"user_spectators\", \"users\"], \"missing_tables\": [], \"signature_matches\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  ],
+  "wheel_python_matches_source": true,
+  "sdist_all_tests_present": true,
+  "private_configs_and_keys_excluded": true,
+  "exported_schema_matches": true,
+  "artifacts": [
+    {
+      "name": "ticketing_lab3-0.4.0-py3-none-any.whl",
+      "bytes": 82136,
+      "sha256": "226ce0bcbe244eb19de3993b78bc31feac359f02bff3da7407b682f42e220981"
+    },
+    {
+      "name": "ticketing_lab3-0.4.0.tar.gz",
+      "bytes": 99921,
+      "sha256": "46b535b4cdeea7fe0d9867b45453ab08f39ed67b9ac3b901ac3f95d314cd5b66"
+    }
+  ],
+  "schema": {
+    "initialized": true,
+    "revision": 2,
+    "tables": [
+      "active_claims",
+      "audit_logs",
+      "credentials",
+      "events",
+      "identities",
+      "notifications",
+      "orders",
+      "payment_results",
+      "payments",
+      "refunds",
+      "role_grants",
+      "schema_revisions",
+      "security_bindings",
+      "session_seats",
+      "session_zones",
+      "sessions",
+      "ticket_types",
+      "tickets",
+      "user_spectators",
+      "users"
+    ],
+    "missing_tables": [],
+    "signature_matches": true
+  },
+  "committed_row_counts": {
+    "identities": 0,
+    "schema_revisions": 2,
+    "security_bindings": 3,
+    "users": 0,
+    "audit_logs": 0,
+    "events": 0,
+    "notifications": 0,
+    "user_spectators": 0,
+    "sessions": 0,
+    "orders": 0,
+    "role_grants": 0,
+    "session_zones": 0,
+    "payments": 0,
+    "session_seats": 0,
+    "ticket_types": 0,
+    "payment_results": 0,
+    "tickets": 0,
+    "active_claims": 0,
+    "credentials": 0,
+    "refunds": 0
+  },
+  "revision_history": [
+    1,
+    2
+  ],
+  "application_source": {
+    "python_files": 36,
+    "physical_lines": 4064,
+    "excluding_blank_comments_docstrings": 3216
+  }
+}

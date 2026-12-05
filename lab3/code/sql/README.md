@@ -40,3 +40,12 @@ EXIT;
 ```
 
 预期输出`"ok": true`、MySQL版本和`ticketing_lab3`库名，退出码为0。只有在自己的机器上实际得到该结果后，才记录数据库认证通过；端口可访问本身不能证明账号认证通过。本工程的阶段核验记录保存在`lab3/evidence/`。
+
+
+## 4. 初始化或升级业务结构
+
+库与账号准备完成后，空专用库执行`python -m ticketing schema-init`、`python -m ticketing init-security`；已有revision=1～3结构执行`schema-upgrade`、`init-security`。请使用工程虚拟环境中的Python。
+
+当前revision=4，共40张表。`schema-status`只读检查；升级保留旧表及数据、追加新表和历史版本记录。未知结构或摘要不匹配会拒绝覆盖，不能通过删除版本标记或重建已有业务表绕过检查。
+
+001_foundation.sql、002_booking_full.sql、003_workflows_full.sql和004_complete_full.sql分别保留各版本的完整DDL，供字段和约束审查；它们不是增量迁移脚本。日常使用带版本核验的应用命令，避免手工逐段执行完整DDL。私有密钥须与数据库指纹对应，不能用示例文件替代。

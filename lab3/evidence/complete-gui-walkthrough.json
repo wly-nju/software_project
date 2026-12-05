@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "method": "real Tk callbacks and MySQL; synthetic data; hidden windows",
+  "checks": [
+    "password GUI login, private password clear, organizer/checker/participant permissions",
+    "activity selection, spectator selection, cart submission, real service simulated payment",
+    "owner QR image display, authorized online check-in, duplicate information",
+    "offline bundle download, encrypted local scan, reconnect upload and acknowledgement",
+    "guided core price-change submission and fresh activity reload",
+    "admin identity switch closes QR/private dialogs; approve core change preserves old quote",
+    "masked/authorized full roster, aggregate statistics, review/audit queries, logout data clear"
+  ],
+  "passed": true,
+  "callback_errors": [],
+  "original_records_preserved": true
+}

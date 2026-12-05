@@ -1,0 +1,9 @@
+{
+  "version": "1.0.1",
+  "command": "python -m pytest -q --tb=short --mysql --mysql-race",
+  "source_and_test_sha256": "ae8f5de9a0d9b2e080b1f355da2f721cb8ae7ca031c6f8b76f82d8cff0d318cd",
+  "exit_code": 0,
+  "elapsed_seconds": 119.43799999996554,
+  "stdout": "........................................................................ [ 48%]\n........................................................................ [ 97%]\n...                                                                      [100%]\n147 passed in 117.76s (0:01:57)\n",
+  "stderr": ""
+}

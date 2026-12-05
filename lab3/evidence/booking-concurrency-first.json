@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-30",
+  "command": "pytest --mysql --mysql-race tests/test_booking_concurrency.py",
+  "exit_code": 0,
+  "stdout": ".....                                                                    [100%]\n5 passed in 12.78s\n",
+  "stderr": ""
+}

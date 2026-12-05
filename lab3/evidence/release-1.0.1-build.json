@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "version": "1.0.1",
+  "source_distribution": "python -m build --no-isolation --sdist; success",
+  "wheel": "python -m build --no-isolation --wheel; success, built directly from source",
+  "initial_issue": "The first combined build failed with Windows WinError 650 while extracting a temporary sdist; independent sdist and direct wheel builds then succeeded.",
+  "regression_tests": "not run after this policy update",
+  "independent_install": "not run for this release",
+  "artifacts": {
+    "ticketing_lab3-1.0.1-py3-none-any.whl": {
+      "bytes": 160074,
+      "sha256": "2d9e1d14900a6aafd0e8a52a681d2d02d9a1f080b71d4be48cebbd79859369c9"
+    },
+    "ticketing_lab3-1.0.1.tar.gz": {
+      "bytes": 186431,
+      "sha256": "45e5487941d8f806f44d985a3e6b21a181b7b4684c418cc2fca72f9b1d5489e6"
+    }
+  }
+}

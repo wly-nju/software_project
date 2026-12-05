@@ -1,0 +1,7 @@
+日期：2026-11-30
+场景：0.2.0初次源码包内容核验。
+实际失败：tarfile.extractfile查找测试夹具文件时失败。
+KeyError: "filename 'ticketing_lab3-0.2.0/tests/conftest.py' not found"
+原因：setuptools默认收录test_*.py，未将conftest.py包含在源码包。
+处理：MANIFEST.in新增recursive-include tests *.py，随后重新构建并复查内容。
+此处保留真实失败，不将构建命令成功等同于源码包内容完整。

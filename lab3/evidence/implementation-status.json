@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-01",
+  "request": "继续完成直到完全实现",
+  "version": "1.0.1",
+  "state": "desktop_prototype_automated_verification_complete_manual_functional_acceptance_passed",
+  "desktop_manual_acceptance": {
+    "status": "all six desktop functional cases passed as reported by the operator",
+    "observed": "Operator confirmed completing all six functional cases and reported no issues.",
+    "usability_study": "Participant-level completion counts and timings were not reported.",
+    "record": "桌面真人验收记录.txt"
+  },
+  "modules": [
+    {
+      "name": "M01账号身份与范围授权",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M02活动配置审核及核心变更",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M03查询与提醒",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M04整单购票支付与超时",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M05候补优先递补",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M06退票取消退款与延期",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M07转赠与永久凭证替换",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M08在线离线检票及更正",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M09站内通知与模拟推送",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M10名单统计与导出",
+      "state": "implemented_in_local_desktop_prototype"
+    },
+    {
+      "name": "M11审计查询与归档",
+      "state": "implemented_in_local_desktop_prototype"
+    }
+  ],
+  "pending_decisions": [],
+  "checks": {
+    "full_tests": "147 passed in 117.76s (0:01:57)",
+    "pylint_score": 9.924920969441517,
+    "pylint_errors": 0,
+    "pylint_warnings": 0,
+    "crash_recovery_scenarios": 3,
+    "hidden_gui_scenarios": 7,
+    "installed_desktop_pages": 10,
+    "schema_revision": 4,
+    "schema_tables": 40,
+    "performance_groups": 4,
+    "performance_formal_requests": 9900,
+    "performance_all_passed": true,
+    "all_original_records_preserved": true,
+    "independent_wheel_install": true,
+    "last_verified_version": "1.0.1",
+    "post_confirmation_regression_suite": "passed for 1.0.1",
+    "release_1_0_1_build": "rebuilt sdist and wheel from current source; independent wheel install passed",
+    "crash_recovery_verified_version": "1.0.0",
+    "hidden_gui_scenarios_verified_version": "1.0.0",
+    "performance_verified_version": "1.0.0"
+  },
+  "source_size": {
+    "scope": "src/ticketing Python only; excludes tests, scripts, SQL and configuration; not a claim of manual authorship/review",
+    "files": 59,
+    "physical_lines": 12157,
+    "excluding_blank_comment_docstring_lines": 10581,
+    "measured_version": "1.0.0"
+  },
+  "external_work": [
+    "student reviews source; participant-level usability data remain unrecorded",
+    "student reviews and finalizes the report draft; AI assistance allowed per the user's update from the teaching assistant",
+    "student handles Git commit/push",
+    "exact baseline hardware, production HTTPS and annual availability are not certified"
+  ],
+  "evidence_files": [
+    "complete-tests-release.json",
+    "complete-verification.json",
+    "complete-performance-release.json",
+    "performance-hardware.json",
+    "complete-recovery.json",
+    "complete-gui-walkthrough.json",
+    "complete-build.json",
+    "complete-install.json",
+    "complete-install-log.json",
+    "requirements-coverage.json",
+    "release-1.0.1-build.json",
+    "release-1.0.1-regression.json",
+    "release-1.0.1-rebuild.json",
+    "release-1.0.1-install.json"
+  ],
+  "confirmed_scope_decisions": {
+    "offline_sync_deadline": "User confirmed: synchronize within 24 hours after the session ends; later uploads go to administrator review.",
+    "other_cause_checked_refund": "User confirmed: during-event cancellation gives checked paid tickets a full refund regardless of cause.",
+    "external_integrations": "User accepts simulated external identity, payment, refund, and WeChat services for now.",
+    "acceptance_platform": "Desktop application is the product acceptance target; mobile is out of scope."
+  },
+  "latest_update": "2026-12-05"
+}

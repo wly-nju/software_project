@@ -1,0 +1,5 @@
+# init-security generates the local file. Never use these placeholders as keys.
+[security]
+encryption_key = "GENERATE_WITH_INIT_SECURITY"
+identity_hmac_key = "GENERATE_WITH_INIT_SECURITY"
+credential_hmac_key = "GENERATE_WITH_INIT_SECURITY"

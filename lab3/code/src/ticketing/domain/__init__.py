@@ -1,1 +1,1 @@
-"""Domain entities and state rules will be implemented from the reviewed UML."""
+"""Framework-independent accounts, catalog entities and ticket state rules."""

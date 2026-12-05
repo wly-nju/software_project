@@ -1,0 +1,22 @@
+{
+  "cpu": {
+    "Name": "Intel(R) Core(TM) Ultra 9 285H",
+    "NumberOfCores": 16,
+    "NumberOfLogicalProcessors": 16
+  },
+  "os": {
+    "Caption": "Microsoft Windows 11 家庭版 中文版",
+    "Version": "10.0.26300"
+  },
+  "memory": {
+    "TotalPhysicalMemory": 33752997888
+  },
+  "disks": [
+    {
+      "FriendlyName": "UMIS RPJYJ1T24RLS1QWY",
+      "MediaType": "SSD",
+      "Size": 1024209543168
+    }
+  ],
+  "baseline_comparison": "Actual 16 physical/logical cores and 33752997888 bytes RAM with SSD; exceeds specified 8-core/16GB baseline, so results do not certify that exact baseline."
+}

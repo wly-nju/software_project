@@ -8,6 +8,9 @@ code/src/*.egg-info/
 **/.coverage
 **/*.pyc
 code/config.local.toml
+code/security.local.toml
+code/*.local.sqlite
+code/*.local.sqlite-*
 code/.env
 code/sql/*.local.sql
 code/artifacts/

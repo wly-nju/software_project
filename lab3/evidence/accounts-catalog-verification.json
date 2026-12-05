@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-30",
+  "version": "0.3.0",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "--mysql",
+        "-q",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "output": "..................................................................       [100%]\n66 passed in 41.65s\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pylint",
+        "src/ticketing",
+        "tests"
+      ],
+      "exit_code": 0,
+      "output": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "src"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "output": "GUI_SMOKE_OK: 登录、活动、授权和日志页面初始化成功。\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "output": "No broken requirements found.\n"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ class DatabaseSettings:
     connect_timeout: int = 5
 
     def __post_init__(self) -> None:
+        """Post init."""
         if not self.host.strip() or not self.user.strip():
             raise ConfigurationError("数据库host和user不能为空。")
         if not re.fullmatch(r"[A-Za-z0-9_]+", self.name):

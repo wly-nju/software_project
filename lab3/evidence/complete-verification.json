@@ -1,0 +1,1266 @@
+{
+  "date": "2026-11-30",
+  "version": "1.0.0",
+  "checks": {
+    "pylint": {
+      "command": [
+        "-m",
+        "pylint",
+        "src/ticketing",
+        "tests",
+        "scripts",
+        "--output-format=json2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 56.5,
+      "result": {
+        "messages": [
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (101/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.api",
+            "obj": "",
+            "line": 56,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\api.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\api.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-return-statements",
+            "message": "Too many return statements (10/6)",
+            "messageId": "R0911",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.api",
+            "obj": "ApiHandler.route",
+            "line": 95,
+            "column": 4,
+            "endLine": 95,
+            "endColumn": 13,
+            "path": "src\\ticketing\\api.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\api.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-return-statements",
+            "message": "Too many return statements (7/6)",
+            "messageId": "R0911",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.cli",
+            "obj": "main",
+            "line": 129,
+            "column": 0,
+            "endLine": 129,
+            "endColumn": 8,
+            "path": "src\\ticketing\\cli.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\cli.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (102/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.availability",
+            "obj": "",
+            "line": 76,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\application\\availability.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\availability.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (105/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.cancellations",
+            "obj": "",
+            "line": 367,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\application\\cancellations.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\cancellations.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (16/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.cancellations",
+            "obj": "CancellationService.cancel_locked",
+            "line": 146,
+            "column": 4,
+            "endLine": 146,
+            "endColumn": 21,
+            "path": "src\\ticketing\\application\\cancellations.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\cancellations.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (21/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.cancellations",
+            "obj": "CancellationService.start_batch",
+            "line": 287,
+            "column": 4,
+            "endLine": 287,
+            "endColumn": 19,
+            "path": "src\\ticketing\\application\\cancellations.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\cancellations.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-public-methods",
+            "message": "Too many public methods (24/20)",
+            "messageId": "R0904",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.catalog",
+            "obj": "CatalogService",
+            "line": 86,
+            "column": 0,
+            "endLine": 86,
+            "endColumn": 20,
+            "path": "src\\ticketing\\application\\catalog.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\catalog.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (21/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.prepare",
+            "line": 267,
+            "column": 4,
+            "endLine": 267,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (25/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.prepare",
+            "line": 267,
+            "column": 4,
+            "endLine": 267,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-statements",
+            "message": "Too many statements (51/50)",
+            "messageId": "R0915",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.prepare",
+            "line": 267,
+            "column": 4,
+            "endLine": 267,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (16/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.validate",
+            "line": 382,
+            "column": 4,
+            "endLine": 382,
+            "endColumn": 16,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (21/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.validate",
+            "line": 382,
+            "column": 4,
+            "endLine": 382,
+            "endColumn": 16,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (16/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.persist",
+            "line": 493,
+            "column": 4,
+            "endLine": 493,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (14/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.changes",
+            "obj": "ChangeService.persist",
+            "line": 493,
+            "column": 4,
+            "endLine": 493,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\changes.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\changes.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (17/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.checkins",
+            "obj": "CheckinService._sync_one",
+            "line": 420,
+            "column": 4,
+            "endLine": 420,
+            "endColumn": 17,
+            "path": "src\\ticketing\\application\\checkins.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\checkins.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (13/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.checkins",
+            "obj": "CheckinService._sync_one",
+            "line": 420,
+            "column": 4,
+            "endLine": 420,
+            "endColumn": 17,
+            "path": "src\\ticketing\\application\\checkins.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\checkins.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (22/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.refunds",
+            "obj": "RefundService.request",
+            "line": 147,
+            "column": 4,
+            "endLine": 147,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\refunds.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\refunds.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (23/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.reports",
+            "obj": "ReportService.roster",
+            "line": 100,
+            "column": 4,
+            "endLine": 100,
+            "endColumn": 14,
+            "path": "src\\ticketing\\application\\reports.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\reports.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (15/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.reports",
+            "obj": "ReportService.roster",
+            "line": 100,
+            "column": 4,
+            "endLine": 100,
+            "endColumn": 14,
+            "path": "src\\ticketing\\application\\reports.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\reports.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (31/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.reports",
+            "obj": "ReportService.statistics",
+            "line": 252,
+            "column": 4,
+            "endLine": 252,
+            "endColumn": 18,
+            "path": "src\\ticketing\\application\\reports.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\reports.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (106/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.runtime",
+            "obj": "",
+            "line": 106,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\application\\runtime.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\runtime.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (21/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.search",
+            "obj": "SearchService.query",
+            "line": 92,
+            "column": 4,
+            "endLine": 92,
+            "endColumn": 13,
+            "path": "src\\ticketing\\application\\search.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\search.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-boolean-expressions",
+            "message": "Too many boolean expressions in if statement (6/5)",
+            "messageId": "R0916",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.search",
+            "obj": "SearchService.validate_filters",
+            "line": 174,
+            "column": 16,
+            "endLine": 177,
+            "endColumn": 42,
+            "path": "src\\ticketing\\application\\search.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\search.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (101/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.ticket_store",
+            "obj": "",
+            "line": 122,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\application\\ticket_store.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\ticket_store.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (17/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.transfers",
+            "obj": "TransferService.request",
+            "line": 21,
+            "column": 4,
+            "endLine": 21,
+            "endColumn": 15,
+            "path": "src\\ticketing\\application\\transfers.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\transfers.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (19/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.waitlist",
+            "obj": "WaitlistService.join",
+            "line": 67,
+            "column": 4,
+            "endLine": 67,
+            "endColumn": 12,
+            "path": "src\\ticketing\\application\\waitlist.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\waitlist.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (24/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.application.waitlist",
+            "obj": "WaitlistService.promote_locked",
+            "line": 209,
+            "column": 4,
+            "endLine": 209,
+            "endColumn": 22,
+            "path": "src\\ticketing\\application\\waitlist.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\application\\waitlist.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (106/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.infrastructure.offline",
+            "obj": "",
+            "line": 175,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\infrastructure\\offline.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\infrastructure\\offline.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (102/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.checker",
+            "obj": "",
+            "line": 75,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\ui\\checker.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\checker.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (121/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.checker",
+            "obj": "",
+            "line": 110,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\ui\\checker.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\checker.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-instance-attributes",
+            "message": "Too many instance attributes (10/7)",
+            "messageId": "R0902",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.management",
+            "obj": "ManagementPage",
+            "line": 15,
+            "column": 0,
+            "endLine": 15,
+            "endColumn": 20,
+            "path": "src\\ticketing\\ui\\management.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\management.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-public-methods",
+            "message": "Too many public methods (29/20)",
+            "messageId": "R0904",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.management",
+            "obj": "ManagementPage",
+            "line": 15,
+            "column": 0,
+            "endLine": 15,
+            "endColumn": 20,
+            "path": "src\\ticketing\\ui\\management.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\management.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (128/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.pages",
+            "obj": "",
+            "line": 122,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\ui\\pages.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\pages.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (101/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.reporting",
+            "obj": "",
+            "line": 21,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "src\\ticketing\\ui\\reporting.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\reporting.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-instance-attributes",
+            "message": "Too many instance attributes (13/7)",
+            "messageId": "R0902",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.reporting",
+            "obj": "ReportingPage",
+            "line": 20,
+            "column": 0,
+            "endLine": 20,
+            "endColumn": 19,
+            "path": "src\\ticketing\\ui\\reporting.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\reporting.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-instance-attributes",
+            "message": "Too many instance attributes (8/7)",
+            "messageId": "R0902",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.tickets",
+            "obj": "TicketsPage",
+            "line": 16,
+            "column": 0,
+            "endLine": 16,
+            "endColumn": 17,
+            "path": "src\\ticketing\\ui\\tickets.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\tickets.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (13/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "ticketing.ui.workbench",
+            "obj": "Workbench.activate",
+            "line": 259,
+            "column": 4,
+            "endLine": 259,
+            "endColumn": 16,
+            "path": "src\\ticketing\\ui\\workbench.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\src\\ticketing\\ui\\workbench.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (101/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "support_load",
+            "obj": "",
+            "line": 40,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "tests\\support_load.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\tests\\support_load.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-instance-attributes",
+            "message": "Too many instance attributes (17/7)",
+            "messageId": "R0902",
+            "confidence": "UNDEFINED",
+            "module": "support_load",
+            "obj": "LoadDataset",
+            "line": 57,
+            "column": 0,
+            "endLine": 57,
+            "endColumn": 17,
+            "path": "tests\\support_load.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\tests\\support_load.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (19/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "support_load",
+            "obj": "LoadDataset.seed",
+            "line": 87,
+            "column": 4,
+            "endLine": 87,
+            "endColumn": 12,
+            "path": "tests\\support_load.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\tests\\support_load.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (18/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "support_load",
+            "obj": "LoadDataset.cleanup_targets",
+            "line": 266,
+            "column": 4,
+            "endLine": 266,
+            "endColumn": 23,
+            "path": "tests\\support_load.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\tests\\support_load.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-branches",
+            "message": "Too many branches (15/12)",
+            "messageId": "R0912",
+            "confidence": "UNDEFINED",
+            "module": "support_load",
+            "obj": "LoadDataset.cleanup_targets",
+            "line": 266,
+            "column": 4,
+            "endLine": 266,
+            "endColumn": 23,
+            "path": "tests\\support_load.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\tests\\support_load.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (101/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "test_workflow_edges_mysql",
+            "obj": "",
+            "line": 573,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "tests\\test_workflow_edges_mysql.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\tests\\test_workflow_edges_mysql.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (109/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "benchmark",
+            "obj": "",
+            "line": 138,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "scripts\\benchmark.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\benchmark.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (103/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "benchmark",
+            "obj": "",
+            "line": 145,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "scripts\\benchmark.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\benchmark.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "wrong-import-position",
+            "message": "Import \"from ticketing.infrastructure.tables import ACTIVE_CLAIMS, TICKETS\" should be placed at the top of the module",
+            "messageId": "C0413",
+            "confidence": "UNDEFINED",
+            "module": "benchmark",
+            "obj": "",
+            "line": 26,
+            "column": 0,
+            "endLine": 29,
+            "endColumn": 1,
+            "path": "scripts\\benchmark.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\benchmark.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (24/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "benchmark",
+            "obj": "main",
+            "line": 107,
+            "column": 0,
+            "endLine": 107,
+            "endColumn": 8,
+            "path": "scripts\\benchmark.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\benchmark.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-statements",
+            "message": "Too many statements (64/50)",
+            "messageId": "R0915",
+            "confidence": "UNDEFINED",
+            "module": "benchmark",
+            "obj": "main",
+            "line": 107,
+            "column": 0,
+            "endLine": 107,
+            "endColumn": 8,
+            "path": "scripts\\benchmark.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\benchmark.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (102/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "verify_gui",
+            "obj": "",
+            "line": 57,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "scripts\\verify_gui.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_gui.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (102/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "verify_gui",
+            "obj": "",
+            "line": 151,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "scripts\\verify_gui.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_gui.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (102/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "verify_gui",
+            "obj": "",
+            "line": 253,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "scripts\\verify_gui.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_gui.py"
+          },
+          {
+            "type": "convention",
+            "symbol": "line-too-long",
+            "message": "Line too long (106/100)",
+            "messageId": "C0301",
+            "confidence": "UNDEFINED",
+            "module": "verify_gui",
+            "obj": "",
+            "line": 288,
+            "column": 0,
+            "endLine": null,
+            "endColumn": null,
+            "path": "scripts\\verify_gui.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_gui.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (19/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "verify_gui",
+            "obj": "main",
+            "line": 27,
+            "column": 0,
+            "endLine": 27,
+            "endColumn": 8,
+            "path": "scripts\\verify_gui.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_gui.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-statements",
+            "message": "Too many statements (163/50)",
+            "messageId": "R0915",
+            "confidence": "UNDEFINED",
+            "module": "verify_gui",
+            "obj": "main",
+            "line": 27,
+            "column": 0,
+            "endLine": 27,
+            "endColumn": 8,
+            "path": "scripts\\verify_gui.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_gui.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-locals",
+            "message": "Too many local variables (26/15)",
+            "messageId": "R0914",
+            "confidence": "UNDEFINED",
+            "module": "verify_recovery",
+            "obj": "main",
+            "line": 28,
+            "column": 0,
+            "endLine": 28,
+            "endColumn": 8,
+            "path": "scripts\\verify_recovery.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_recovery.py"
+          },
+          {
+            "type": "refactor",
+            "symbol": "too-many-statements",
+            "message": "Too many statements (78/50)",
+            "messageId": "R0915",
+            "confidence": "UNDEFINED",
+            "module": "verify_recovery",
+            "obj": "main",
+            "line": 28,
+            "column": 0,
+            "endLine": 28,
+            "endColumn": 8,
+            "path": "scripts\\verify_recovery.py",
+            "absolutePath": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\scripts\\verify_recovery.py"
+          }
+        ],
+        "statistics": {
+          "messageTypeCount": {
+            "fatal": 0,
+            "error": 0,
+            "warning": 0,
+            "refactor": 38,
+            "convention": 19,
+            "info": 0
+          },
+          "modulesLinted": 82,
+          "score": 9.92466296590008
+        }
+      },
+      "stderr": ""
+    },
+    "compile": {
+      "command": [
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.34399999998277053,
+      "stdout": "",
+      "stderr": ""
+    },
+    "desktop_smoke": {
+      "command": [
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.0619999999762513,
+      "stdout": "GUI_SMOKE_OK: 十个业务页面及角色权限入口初始化成功。\n",
+      "stderr": ""
+    },
+    "doctor": {
+      "command": [
+        "-m",
+        "ticketing",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.875,
+      "result": {
+        "python": "3.11.9",
+        "python_supported": true,
+        "platform": "Windows",
+        "packages": {
+          "SQLAlchemy": "2.0.58",
+          "PyMySQL": "1.2.4",
+          "cryptography": "50.0.2",
+          "qrcode": "8.2",
+          "Pillow": "12.3.0",
+          "zxing-cpp": "3.2.0.post1",
+          "pytest": "8.4.2",
+          "pylint": "4.1.4",
+          "build": "1.6.1"
+        },
+        "stage": "已接入M01至M11业务模块；外部渠道使用模拟，本地数据库结构revision=4"
+      },
+      "stderr": ""
+    },
+    "dependencies": {
+      "command": [
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.4839999999967404,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  },
+  "source_size": {
+    "scope": "src/ticketing Python only; excludes tests, scripts, SQL and configuration; not a claim of manual authorship/review",
+    "files": 59,
+    "physical_lines": 12157,
+    "excluding_blank_comment_docstring_lines": 10581,
+    "details": [
+      {
+        "path": "src/ticketing/__init__.py",
+        "physical_lines": 3,
+        "excluding_blank_comment_docstring_lines": 1
+      },
+      {
+        "path": "src/ticketing/__main__.py",
+        "physical_lines": 5,
+        "excluding_blank_comment_docstring_lines": 2
+      },
+      {
+        "path": "src/ticketing/api.py",
+        "physical_lines": 153,
+        "excluding_blank_comment_docstring_lines": 127
+      },
+      {
+        "path": "src/ticketing/application/__init__.py",
+        "physical_lines": 1,
+        "excluding_blank_comment_docstring_lines": 0
+      },
+      {
+        "path": "src/ticketing/application/auth.py",
+        "physical_lines": 235,
+        "excluding_blank_comment_docstring_lines": 199
+      },
+      {
+        "path": "src/ticketing/application/availability.py",
+        "physical_lines": 109,
+        "excluding_blank_comment_docstring_lines": 94
+      },
+      {
+        "path": "src/ticketing/application/booking.py",
+        "physical_lines": 576,
+        "excluding_blank_comment_docstring_lines": 534
+      },
+      {
+        "path": "src/ticketing/application/cancellations.py",
+        "physical_lines": 444,
+        "excluding_blank_comment_docstring_lines": 422
+      },
+      {
+        "path": "src/ticketing/application/catalog.py",
+        "physical_lines": 760,
+        "excluding_blank_comment_docstring_lines": 674
+      },
+      {
+        "path": "src/ticketing/application/changes.py",
+        "physical_lines": 647,
+        "excluding_blank_comment_docstring_lines": 612
+      },
+      {
+        "path": "src/ticketing/application/checkins.py",
+        "physical_lines": 526,
+        "excluding_blank_comment_docstring_lines": 491
+      },
+      {
+        "path": "src/ticketing/application/context.py",
+        "physical_lines": 297,
+        "excluding_blank_comment_docstring_lines": 226
+      },
+      {
+        "path": "src/ticketing/application/diagnostics.py",
+        "physical_lines": 32,
+        "excluding_blank_comment_docstring_lines": 27
+      },
+      {
+        "path": "src/ticketing/application/execution.py",
+        "physical_lines": 7,
+        "excluding_blank_comment_docstring_lines": 3
+      },
+      {
+        "path": "src/ticketing/application/identities.py",
+        "physical_lines": 187,
+        "excluding_blank_comment_docstring_lines": 161
+      },
+      {
+        "path": "src/ticketing/application/maintenance.py",
+        "physical_lines": 33,
+        "excluding_blank_comment_docstring_lines": 24
+      },
+      {
+        "path": "src/ticketing/application/notifications.py",
+        "physical_lines": 228,
+        "excluding_blank_comment_docstring_lines": 207
+      },
+      {
+        "path": "src/ticketing/application/payments.py",
+        "physical_lines": 349,
+        "excluding_blank_comment_docstring_lines": 318
+      },
+      {
+        "path": "src/ticketing/application/refunds.py",
+        "physical_lines": 465,
+        "excluding_blank_comment_docstring_lines": 429
+      },
+      {
+        "path": "src/ticketing/application/reports.py",
+        "physical_lines": 474,
+        "excluding_blank_comment_docstring_lines": 443
+      },
+      {
+        "path": "src/ticketing/application/runtime.py",
+        "physical_lines": 109,
+        "excluding_blank_comment_docstring_lines": 94
+      },
+      {
+        "path": "src/ticketing/application/search.py",
+        "physical_lines": 238,
+        "excluding_blank_comment_docstring_lines": 212
+      },
+      {
+        "path": "src/ticketing/application/ticket_store.py",
+        "physical_lines": 193,
+        "excluding_blank_comment_docstring_lines": 162
+      },
+      {
+        "path": "src/ticketing/application/transfers.py",
+        "physical_lines": 283,
+        "excluding_blank_comment_docstring_lines": 263
+      },
+      {
+        "path": "src/ticketing/application/waitlist.py",
+        "physical_lines": 350,
+        "excluding_blank_comment_docstring_lines": 328
+      },
+      {
+        "path": "src/ticketing/application/workflow.py",
+        "physical_lines": 115,
+        "excluding_blank_comment_docstring_lines": 87
+      },
+      {
+        "path": "src/ticketing/cli.py",
+        "physical_lines": 200,
+        "excluding_blank_comment_docstring_lines": 172
+      },
+      {
+        "path": "src/ticketing/domain/__init__.py",
+        "physical_lines": 1,
+        "excluding_blank_comment_docstring_lines": 0
+      },
+      {
+        "path": "src/ticketing/domain/access.py",
+        "physical_lines": 80,
+        "excluding_blank_comment_docstring_lines": 55
+      },
+      {
+        "path": "src/ticketing/domain/catalog.py",
+        "physical_lines": 124,
+        "excluding_blank_comment_docstring_lines": 84
+      },
+      {
+        "path": "src/ticketing/domain/common.py",
+        "physical_lines": 41,
+        "excluding_blank_comment_docstring_lines": 17
+      },
+      {
+        "path": "src/ticketing/domain/orders.py",
+        "physical_lines": 188,
+        "excluding_blank_comment_docstring_lines": 142
+      },
+      {
+        "path": "src/ticketing/infrastructure/__init__.py",
+        "physical_lines": 1,
+        "excluding_blank_comment_docstring_lines": 0
+      },
+      {
+        "path": "src/ticketing/infrastructure/config.py",
+        "physical_lines": 80,
+        "excluding_blank_comment_docstring_lines": 63
+      },
+      {
+        "path": "src/ticketing/infrastructure/database.py",
+        "physical_lines": 57,
+        "excluding_blank_comment_docstring_lines": 40
+      },
+      {
+        "path": "src/ticketing/infrastructure/offline.py",
+        "physical_lines": 181,
+        "excluding_blank_comment_docstring_lines": 159
+      },
+      {
+        "path": "src/ticketing/infrastructure/passwords.py",
+        "physical_lines": 58,
+        "excluding_blank_comment_docstring_lines": 48
+      },
+      {
+        "path": "src/ticketing/infrastructure/privacy.py",
+        "physical_lines": 140,
+        "excluding_blank_comment_docstring_lines": 105
+      },
+      {
+        "path": "src/ticketing/infrastructure/qrcodes.py",
+        "physical_lines": 36,
+        "excluding_blank_comment_docstring_lines": 26
+      },
+      {
+        "path": "src/ticketing/infrastructure/schema.py",
+        "physical_lines": 187,
+        "excluding_blank_comment_docstring_lines": 154
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/__init__.py",
+        "physical_lines": 52,
+        "excluding_blank_comment_docstring_lines": 49
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/accounts.py",
+        "physical_lines": 56,
+        "excluding_blank_comment_docstring_lines": 49
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/base.py",
+        "physical_lines": 81,
+        "excluding_blank_comment_docstring_lines": 58
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/booking.py",
+        "physical_lines": 120,
+        "excluding_blank_comment_docstring_lines": 111
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/catalog.py",
+        "physical_lines": 95,
+        "excluding_blank_comment_docstring_lines": 87
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/processing.py",
+        "physical_lines": 65,
+        "excluding_blank_comment_docstring_lines": 52
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/profiles.py",
+        "physical_lines": 13,
+        "excluding_blank_comment_docstring_lines": 9
+      },
+      {
+        "path": "src/ticketing/infrastructure/tables/workflows.py",
+        "physical_lines": 229,
+        "excluding_blank_comment_docstring_lines": 224
+      },
+      {
+        "path": "src/ticketing/ui/__init__.py",
+        "physical_lines": 1,
+        "excluding_blank_comment_docstring_lines": 0
+      },
+      {
+        "path": "src/ticketing/ui/admin.py",
+        "physical_lines": 127,
+        "excluding_blank_comment_docstring_lines": 107
+      },
+      {
+        "path": "src/ticketing/ui/checker.py",
+        "physical_lines": 202,
+        "excluding_blank_comment_docstring_lines": 155
+      },
+      {
+        "path": "src/ticketing/ui/desktop.py",
+        "physical_lines": 26,
+        "excluding_blank_comment_docstring_lines": 20
+      },
+      {
+        "path": "src/ticketing/ui/management.py",
+        "physical_lines": 601,
+        "excluding_blank_comment_docstring_lines": 524
+      },
+      {
+        "path": "src/ticketing/ui/orders.py",
+        "physical_lines": 581,
+        "excluding_blank_comment_docstring_lines": 486
+      },
+      {
+        "path": "src/ticketing/ui/pages.py",
+        "physical_lines": 572,
+        "excluding_blank_comment_docstring_lines": 495
+      },
+      {
+        "path": "src/ticketing/ui/reporting.py",
+        "physical_lines": 333,
+        "excluding_blank_comment_docstring_lines": 289
+      },
+      {
+        "path": "src/ticketing/ui/tickets.py",
+        "physical_lines": 233,
+        "excluding_blank_comment_docstring_lines": 190
+      },
+      {
+        "path": "src/ticketing/ui/widgets.py",
+        "physical_lines": 233,
+        "excluding_blank_comment_docstring_lines": 183
+      },
+      {
+        "path": "src/ticketing/ui/workbench.py",
+        "physical_lines": 344,
+        "excluding_blank_comment_docstring_lines": 288
+      }
+    ]
+  },
+  "passed": true,
+  "cross_checks": {
+    "tests": "complete-tests-release.json",
+    "performance": "complete-performance-release.json",
+    "recovery": "complete-recovery.json",
+    "gui": "complete-gui-walkthrough.json",
+    "install": "complete-install.json",
+    "status": "implementation-status.json"
+  }
+}

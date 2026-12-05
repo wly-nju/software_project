@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from ticketing.infrastructure.config import DatabaseSettings
@@ -20,17 +20,23 @@ class DatabaseUnavailable(RuntimeError):
     """The configured database cannot be used."""
 
 
-def check_database(settings: DatabaseSettings) -> DatabaseHealth:
-    """Authenticate and run a read-only query; do not create or alter any tables."""
-    engine = create_engine(
+def create_database_engine(settings: DatabaseSettings) -> Engine:
+    """Create a bounded connection pool for setup and later use cases."""
+    return create_engine(
         settings.connection_url(),
         pool_pre_ping=True,
+        hide_parameters=True,
         connect_args={
             "connect_timeout": settings.connect_timeout,
             "read_timeout": settings.connect_timeout,
             "write_timeout": settings.connect_timeout,
         },
     )
+
+
+def check_database(settings: DatabaseSettings) -> DatabaseHealth:
+    """Authenticate and run a read-only query; do not create or alter any tables."""
+    engine = create_database_engine(settings)
     try:
         with engine.connect() as connection:
             row = connection.execute(text("SELECT VERSION(), DATABASE()")).one()

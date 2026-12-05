@@ -1,0 +1,885 @@
+{
+  "date": "2026-12-01",
+  "scope": "implementation mapping, not a human acceptance signoff",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "name": "项目范围与外部渠道模拟",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/availability.py",
+        "application/booking.py",
+        "application/cancellations.py",
+        "application/catalog.py",
+        "application/changes.py",
+        "application/checkins.py",
+        "application/context.py",
+        "application/identities.py",
+        "application/maintenance.py",
+        "application/notifications.py",
+        "application/payments.py",
+        "application/refunds.py",
+        "application/reports.py",
+        "application/search.py",
+        "application/ticket_store.py",
+        "application/transfers.py",
+        "application/waitlist.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_privacy.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Software implementation scope; lab1 analysis-only deliverable wording remains historical."
+    },
+    {
+      "id": "REQ-002",
+      "name": "注册登录与身份授权",
+      "modules": [
+        "M01"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/identities.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_privacy.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-003",
+      "name": "按角色与归属限制业务访问",
+      "modules": [
+        "M01",
+        "M10"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/identities.py",
+        "application/reports.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_privacy.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-004",
+      "name": "活动场次与票种资料维护",
+      "modules": [
+        "M02"
+      ],
+      "source_files": [
+        "application/catalog.py",
+        "application/changes.py"
+      ],
+      "test_files": [
+        "test_application_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-005",
+      "name": "活动审核发布与下架",
+      "modules": [
+        "M02"
+      ],
+      "source_files": [
+        "application/catalog.py",
+        "application/changes.py"
+      ],
+      "test_files": [
+        "test_application_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-006",
+      "name": "已发布活动变更管理",
+      "modules": [
+        "M02"
+      ],
+      "source_files": [
+        "application/catalog.py",
+        "application/changes.py"
+      ],
+      "test_files": [
+        "test_application_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-007",
+      "name": "容量调整与票种停用",
+      "modules": [
+        "M02"
+      ],
+      "source_files": [
+        "application/catalog.py",
+        "application/changes.py"
+      ],
+      "test_files": [
+        "test_application_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-008",
+      "name": "多条件活动查询与列表展示",
+      "modules": [
+        "M03"
+      ],
+      "source_files": [
+        "application/availability.py",
+        "application/notifications.py",
+        "application/search.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-009",
+      "name": "开售提醒订阅",
+      "modules": [
+        "M03"
+      ],
+      "source_files": [
+        "application/availability.py",
+        "application/notifications.py",
+        "application/search.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-010",
+      "name": "多人多票种整单报名",
+      "modules": [
+        "M04"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/payments.py",
+        "application/ticket_store.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-011",
+      "name": "实名唯一占位与座位竞争",
+      "modules": [
+        "M04"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/payments.py",
+        "application/ticket_store.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-012",
+      "name": "重复提交与原订单恢复",
+      "modules": [
+        "M04"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/payments.py",
+        "application/ticket_store.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-013",
+      "name": "模拟支付及延迟结果处理",
+      "modules": [
+        "M04"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/payments.py",
+        "application/ticket_store.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-014",
+      "name": "待支付超时释放",
+      "modules": [
+        "M04",
+        "M05"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/payments.py",
+        "application/ticket_store.py",
+        "application/waitlist.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-015",
+      "name": "报名时段及当前状态校验",
+      "modules": [
+        "M04"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/payments.py",
+        "application/ticket_store.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-016",
+      "name": "免费报名取消与重报",
+      "modules": [
+        "M06",
+        "M05"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/refunds.py",
+        "application/waitlist.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-017",
+      "name": "收费退票与模拟退款",
+      "modules": [
+        "M06"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/refunds.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-018",
+      "name": "退票时限与金额计算",
+      "modules": [
+        "M06"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/refunds.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-019",
+      "name": "候补申请与队列顺位",
+      "modules": [
+        "M05"
+      ],
+      "source_files": [
+        "application/waitlist.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-020",
+      "name": "释放名额自动递补",
+      "modules": [
+        "M05"
+      ],
+      "source_files": [
+        "application/waitlist.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-021",
+      "name": "在线二维码检票",
+      "modules": [
+        "M08"
+      ],
+      "source_files": [
+        "application/checkins.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-022",
+      "name": "离线检票与恢复同步",
+      "modules": [
+        "M08"
+      ],
+      "source_files": [
+        "application/checkins.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_confirmed_policy",
+      "note": "User confirmed: sync by 24h after session end. 1.0.1 tests cover acceptance at the deadline and administrator review after the deadline, without an effective check-in for the latter."
+    },
+    {
+      "id": "REQ-023",
+      "name": "缺席认定与统计",
+      "modules": [
+        "M08"
+      ],
+      "source_files": [
+        "application/checkins.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-024",
+      "name": "人工误操作更正审批",
+      "modules": [
+        "M06"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/refunds.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-025",
+      "name": "活动或单场次取消联动",
+      "modules": [
+        "M06"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/refunds.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_confirmed_policy",
+      "note": "1.0.1 tests confirm full refunds to the original payment account for checked paid tickets in non-organizer-cause cancellations, for new and legacy batches. Organizer-cause adjustment remains available before batch start."
+    },
+    {
+      "id": "REQ-026",
+      "name": "活动延期持票与退票选择",
+      "modules": [
+        "M02",
+        "M06"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/catalog.py",
+        "application/changes.py",
+        "application/refunds.py"
+      ],
+      "test_files": [
+        "test_application_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-027",
+      "name": "电子票转赠",
+      "modules": [
+        "M07"
+      ],
+      "source_files": [
+        "application/transfers.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-028",
+      "name": "关键业务站内通知",
+      "modules": [
+        "M09"
+      ],
+      "source_files": [
+        "application/maintenance.py",
+        "application/notifications.py"
+      ],
+      "test_files": [
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-029",
+      "name": "报名名单筛选与导出",
+      "modules": [
+        "M10"
+      ],
+      "source_files": [
+        "application/reports.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-030",
+      "name": "容量与参与情况统计",
+      "modules": [
+        "M10"
+      ],
+      "source_files": [
+        "application/reports.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-031",
+      "name": "业务关联与历史快照保存",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/availability.py",
+        "application/booking.py",
+        "application/cancellations.py",
+        "application/catalog.py",
+        "application/changes.py",
+        "application/checkins.py",
+        "application/context.py",
+        "application/identities.py",
+        "application/maintenance.py",
+        "application/notifications.py",
+        "application/payments.py",
+        "application/refunds.py",
+        "application/reports.py",
+        "application/search.py",
+        "application/ticket_store.py",
+        "application/transfers.py",
+        "application/waitlist.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_privacy.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-032",
+      "name": "关键操作日志与管理员查询",
+      "modules": [
+        "M11"
+      ],
+      "source_files": [
+        "application/context.py",
+        "application/reports.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-033",
+      "name": "指定负载下的接口性能",
+      "modules": [
+        "M03",
+        "M04",
+        "M08"
+      ],
+      "source_files": [
+        "application/availability.py",
+        "application/booking.py",
+        "application/checkins.py",
+        "application/notifications.py",
+        "application/payments.py",
+        "application/search.py",
+        "application/ticket_store.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "measured_local_hardware",
+      "note": "Full loopback HTTP workload measured on 16-core/~32GB machine; exact 8-core/16GB baseline not measured."
+    },
+    {
+      "id": "REQ-034",
+      "name": "未授权访问防护",
+      "modules": [
+        "M01"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/identities.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_privacy.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-035",
+      "name": "个人信息存储与展示保护",
+      "modules": [
+        "M01",
+        "M08",
+        "M10",
+        "M11"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/checkins.py",
+        "application/context.py",
+        "application/identities.py",
+        "application/reports.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_privacy.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "local_criteria_checked_production_pending",
+      "note": "Encryption, visibility, local loopback checked; production HTTPS deployment not performed."
+    },
+    {
+      "id": "REQ-036",
+      "name": "故障恢复与核心数据可靠性",
+      "modules": [
+        "M04",
+        "M08"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/checkins.py",
+        "application/payments.py",
+        "application/ticket_store.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Three actual child process crash/restart scenarios; annual 99.9% is not measured."
+    },
+    {
+      "id": "REQ-037",
+      "name": "首次使用者任务易用性",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/availability.py",
+        "application/booking.py",
+        "application/cancellations.py",
+        "application/catalog.py",
+        "application/changes.py",
+        "application/checkins.py",
+        "application/context.py",
+        "application/identities.py",
+        "application/maintenance.py",
+        "application/notifications.py",
+        "application/payments.py",
+        "application/refunds.py",
+        "application/reports.py",
+        "application/search.py",
+        "application/ticket_store.py",
+        "application/transfers.py",
+        "application/waitlist.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_privacy.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "desktop_acceptance_scope_confirmed_manual_study_pending",
+      "note": "User confirmed desktop application is the product acceptance target; mobile is out of scope. Formal desktop human task acceptance remains to be performed."
+    },
+    {
+      "id": "REQ-038",
+      "name": "核心操作及时反馈",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "source_files": [
+        "application/auth.py",
+        "application/availability.py",
+        "application/booking.py",
+        "application/cancellations.py",
+        "application/catalog.py",
+        "application/changes.py",
+        "application/checkins.py",
+        "application/context.py",
+        "application/identities.py",
+        "application/maintenance.py",
+        "application/notifications.py",
+        "application/payments.py",
+        "application/refunds.py",
+        "application/reports.py",
+        "application/search.py",
+        "application/ticket_store.py",
+        "application/transfers.py",
+        "application/waitlist.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_admin_bootstrap.py",
+        "test_application_mysql.py",
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_privacy.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Desktop backend receipt and final result separated; receipt does not mean business success."
+    },
+    {
+      "id": "REQ-039",
+      "name": "业务状态及允许转换约束",
+      "modules": [
+        "M04",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "source_files": [
+        "application/booking.py",
+        "application/cancellations.py",
+        "application/checkins.py",
+        "application/payments.py",
+        "application/refunds.py",
+        "application/ticket_store.py",
+        "application/transfers.py",
+        "infrastructure/offline.py"
+      ],
+      "test_files": [
+        "test_booking_concurrency.py",
+        "test_booking_mysql.py",
+        "test_workflow_edges_mysql.py",
+        "test_workflow_units.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    },
+    {
+      "id": "REQ-040",
+      "name": "进行中取消的已检票人员退款政策",
+      "modules": [
+        "M06"
+      ],
+      "source_files": [
+        "application/cancellations.py",
+        "application/refunds.py"
+      ],
+      "test_files": [
+        "test_workflow_edges_mysql.py",
+        "test_workflows_mysql.py"
+      ],
+      "status": "implemented_in_local_prototype",
+      "note": "Automated checks cover representative paths; student review remains required."
+    }
+  ]
+}

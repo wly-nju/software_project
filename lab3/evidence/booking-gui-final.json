@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-30",
+  "reason": "滚动页面按钮父容器修正后的复查",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_desktop.py",
+        "-q",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "stdout": "....                                                                     [100%]\n4 passed in 1.39s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "stdout": "GUI_SMOKE_OK: 登录、活动、下单、支付、授权和消息页面初始化成功。\n",
+      "stderr": ""
+    }
+  ]
+}

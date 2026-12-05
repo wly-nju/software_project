@@ -1,0 +1,93 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #F1F6FA
+skinparam classBorderColor #486581
+skinparam shadowing false
+skinparam dpi 130
+hide empty members
+title 实验三：实际应用服务与持久化协作
+class "Services\napplication/runtime.py" as Services
+class "Workbench\nui/workbench.py" as UI
+class "LocalServer\napi.py" as HTTP
+class "AuthService" as Auth
+class "CatalogService" as Catalog
+class "BookingService" as Booking {
+ + create_order(token, request)
+}
+class "PaymentService" as Payment {
+ + simulate(token, request)
+ + deliver(token, payment_id)
+ + recover()
+}
+class "TicketStore" as Store {
+ + lock_session(connection, id)
+ + rebalance(connection, session_id)
+}
+class "TicketWorkflow" as Workflow {
+ + locked_ticket(connection, ticket_id)
+ + release(connection, ticket)
+ + refresh_order(connection, order_id)
+}
+class "WaitlistService" as Waitlist
+class "RefundService" as Refund
+class "CancellationService" as Cancel
+class "TransferService" as Transfer
+class "CheckinService" as Checkin
+class "ChangeService" as Change
+class "NotificationService" as Notice
+class "ReportService" as Report
+class "Database\napplication/context.py" as DB {
+ + transaction()
+ + request_transaction(request_id)
+}
+class "Privacy\nidentity / credential keys" as Privacy
+class "OfflineDevice\nSQLite encrypted bundles + events" as Device
+class "Maintenance\nrestart-safe polling" as Jobs
+UI --> Services
+HTTP --> Services
+Services *-- Auth
+Services *-- Catalog
+Services *-- Booking
+Services *-- Payment
+Services *-- Store
+Services *-- Jobs
+Services *-- Device
+Services *-- Waitlist
+Services *-- Refund
+Services *-- Cancel
+Services *-- Transfer
+Services *-- Checkin
+Services *-- Change
+Services *-- Notice
+Services *-- Report
+Workflow <|-- Waitlist
+Workflow <|-- Refund
+Workflow <|-- Cancel
+Workflow <|-- Transfer
+Workflow <|-- Checkin
+Workflow <|-- Change
+Workflow <|-- Notice
+Workflow <|-- Report
+Workflow --> Store
+Booking --> Store
+Payment --> Store
+Store --> Auth
+Store --> DB
+Store --> Privacy
+Waitlist ..> Booking : priority allocation
+Cancel ..> Refund : frozen batch amounts
+Checkin --> Device : encrypted download / replay
+Jobs --> Services : persistent task recovery
+note bottom of DB
+MySQL: 40 tables, revision 4.
+Business state, claims, audit and notices commit together.
+Channel results persist before callback application.
+end note
+note bottom of Workflow
+Order 1 -> many Tickets; Payment -> Order;
+Refund -> Payment + Ticket. Cancellation keeps
+historical check-in facts; transfer replaces credentials.
+end note
+@enduml

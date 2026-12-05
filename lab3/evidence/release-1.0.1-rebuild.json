@@ -1,0 +1,27 @@
+{
+  "version": "1.0.1",
+  "builds": [
+    {
+      "command": "-m build --no-isolation --sdist",
+      "exit_code": 0,
+      "stdout_end": "gg-info\ncopying src\\ticketing_lab3.egg-info\\top_level.txt -> ticketing_lab3-1.0.1\\src\\ticketing_lab3.egg-info\ncopying tests\\conftest.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\support_load.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_admin_bootstrap.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_application_mysql.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_booking_concurrency.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_booking_mysql.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_cli.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_config.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_desktop.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_domain.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_mysql_foundation.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_passwords.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_privacy.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_workflow_edges_mysql.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_workflow_units.py -> ticketing_lab3-1.0.1\\tests\ncopying tests\\test_workflows_mysql.py -> ticketing_lab3-1.0.1\\tests\nWriting ticketing_lab3-1.0.1\\setup.cfg\nCreating tar archive\nremoving 'ticketing_lab3-1.0.1' (and everything under it)\nSuccessfully built ticketing_lab3-1.0.1.tar.gz\n",
+      "stderr": "* Getting build dependencies for sdist...\nwarning: no previously-included files found matching 'config.local.toml'\nwarning: no previously-included files found matching 'security.local.toml'\nwarning: no previously-included files found matching '*.local.sqlite'\nwarning: no previously-included files found matching '*.local.sqlite-*'\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n* Building sdist...\nwarning: no previously-included files found matching 'config.local.toml'\nwarning: no previously-included files found matching 'security.local.toml'\nwarning: no previously-included files found matching '*.local.sqlite'\nwarning: no previously-included files found matching '*.local.sqlite-*'\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n"
+    },
+    {
+      "command": "-m build --no-isolation --wheel",
+      "exit_code": 0,
+      "stdout_end": "ng/infrastructure/passwords.py'\nadding 'ticketing/infrastructure/privacy.py'\nadding 'ticketing/infrastructure/qrcodes.py'\nadding 'ticketing/infrastructure/schema.py'\nadding 'ticketing/infrastructure/tables/__init__.py'\nadding 'ticketing/infrastructure/tables/accounts.py'\nadding 'ticketing/infrastructure/tables/base.py'\nadding 'ticketing/infrastructure/tables/booking.py'\nadding 'ticketing/infrastructure/tables/catalog.py'\nadding 'ticketing/infrastructure/tables/processing.py'\nadding 'ticketing/infrastructure/tables/profiles.py'\nadding 'ticketing/infrastructure/tables/workflows.py'\nadding 'ticketing/ui/__init__.py'\nadding 'ticketing/ui/admin.py'\nadding 'ticketing/ui/checker.py'\nadding 'ticketing/ui/desktop.py'\nadding 'ticketing/ui/management.py'\nadding 'ticketing/ui/orders.py'\nadding 'ticketing/ui/pages.py'\nadding 'ticketing/ui/reporting.py'\nadding 'ticketing/ui/tickets.py'\nadding 'ticketing/ui/widgets.py'\nadding 'ticketing/ui/workbench.py'\nadding 'ticketing_lab3-1.0.1.dist-info/METADATA'\nadding 'ticketing_lab3-1.0.1.dist-info/WHEEL'\nadding 'ticketing_lab3-1.0.1.dist-info/entry_points.txt'\nadding 'ticketing_lab3-1.0.1.dist-info/top_level.txt'\nadding 'ticketing_lab3-1.0.1.dist-info/RECORD'\nremoving build\\bdist.win-amd64\\wheel\nSuccessfully built ticketing_lab3-1.0.1-py3-none-any.whl\n",
+      "stderr": "* Getting build dependencies for wheel...\nwarning: no previously-included files found matching 'config.local.toml'\nwarning: no previously-included files found matching 'security.local.toml'\nwarning: no previously-included files found matching '*.local.sqlite'\nwarning: no previously-included files found matching '*.local.sqlite-*'\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n* Building wheel...\nwarning: no previously-included files found matching 'config.local.toml'\nwarning: no previously-included files found matching 'security.local.toml'\nwarning: no previously-included files found matching '*.local.sqlite'\nwarning: no previously-included files found matching '*.local.sqlite-*'\nwarning: no previously-included files matching '*.py[cod]' found anywhere in distribution\n"
+    }
+  ],
+  "artifacts": {
+    "ticketing_lab3-1.0.1-py3-none-any.whl": {
+      "bytes": 160140,
+      "sha256": "9a874c4485c93447ced455be1366f6938c076e4b4025769f7175a2b9b3859e98"
+    },
+    "ticketing_lab3-1.0.1.tar.gz": {
+      "bytes": 187000,
+      "sha256": "7ac3f15d7125551b861fbcb9ab2858817579ed9d7d38eea3f0750eff9c5dbde2"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "command": [
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "install",
+      "--constraint",
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\requirements.lock",
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\dist\\ticketing_lab3-1.0.0-py3-none-any.whl"
+    ],
+    "cwd": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code",
+    "exit_code": 0,
+    "stdout": "Processing c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\dist\\ticketing_lab3-1.0.0-py3-none-any.whl\nRequirement already satisfied: SQLAlchemy<2.1,>=2.0.48 in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from ticketing-lab3==1.0.0) (2.0.58)\nRequirement already satisfied: PyMySQL<2,>=1.1 in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from PyMySQL[rsa]<2,>=1.1->ticketing-lab3==1.0.0) (1.2.4)\nRequirement already satisfied: cryptography<51,>=46 in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from ticketing-lab3==1.0.0) (50.0.2)\nCollecting qrcode<9,>=8 (from qrcode[pil]<9,>=8->ticketing-lab3==1.0.0)\n  Using cached qrcode-8.2-py3-none-any.whl.metadata (17 kB)\nCollecting Pillow<13,>=11 (from ticketing-lab3==1.0.0)\n  Using cached pillow-12.3.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)\nCollecting zxing-cpp<4,>=2.3 (from ticketing-lab3==1.0.0)\n  Using cached zxing_cpp-3.2.0.post1-cp311-cp311-win_amd64.whl.metadata (3.0 kB)\nRequirement already satisfied: cffi>=2.0.0 in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from cryptography<51,>=46->ticketing-lab3==1.0.0) (2.1.1)\nCollecting colorama (from qrcode<9,>=8->qrcode[pil]<9,>=8->ticketing-lab3==1.0.0)\n  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nRequirement already satisfied: greenlet>=1 in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from SQLAlchemy<2.1,>=2.0.48->ticketing-lab3==1.0.0) (3.5.6)\nRequirement already satisfied: typing-extensions>=4.6.0 in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from SQLAlchemy<2.1,>=2.0.48->ticketing-lab3==1.0.0) (4.16.0)\nRequirement already satisfied: pycparser in c:\\users\\24182\\desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\lib\\site-packages (from cffi>=2.0.0->cryptography<51,>=46->ticketing-lab3==1.0.0) (3.12)\nUsing cached pillow-12.3.0-cp311-cp311-win_amd64.whl (7.2 MB)\nUsing cached qrcode-8.2-py3-none-any.whl (45 kB)\nUsing cached zxing_cpp-3.2.0.post1-cp311-cp311-win_amd64.whl (1.2 MB)\nUsing cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nInstalling collected packages: zxing-cpp, Pillow, colorama, qrcode, ticketing-lab3\n  Attempting uninstall: ticketing-lab3\n    Found existing installation: ticketing-lab3 0.4.0\n    Uninstalling ticketing-lab3-0.4.0:\n      Successfully uninstalled ticketing-lab3-0.4.0\nSuccessfully installed Pillow-12.3.0 colorama-0.4.6 qrcode-8.2 ticketing-lab3-1.0.0 zxing-cpp-3.2.0.post1\n",
+    "stderr": "\n[notice] A new release of pip is available: 24.0 -> 26.3\n[notice] To update, run: C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+      "-I",
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts\\verify_release_install.py",
+      "--project",
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code"
+    ],
+    "cwd": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts",
+    "exit_code": 0,
+    "stdout": "{\"installed_release_passed\": true, \"package_files\": 59, \"desktop_pages\": 10, \"schema_revision\": 4}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "cwd": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts",
+    "exit_code": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+      "-I",
+      "-m",
+      "ticketing",
+      "--version"
+    ],
+    "cwd": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts",
+    "exit_code": 0,
+    "stdout": "1.0.0\n",
+    "stderr": ""
+  }
+]

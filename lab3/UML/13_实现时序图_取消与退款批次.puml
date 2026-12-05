@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam dpi 130
+title 实验三 1.0.1 取消与退款批次
+
+actor 管理员 as Admin
+control "CancellationService" as Cancel
+database "MySQL" as DB
+control "RefundService\n模拟退款" as Refund
+
+Admin -> Cancel : 审批取消或直接取消
+group 取消事务
+  Cancel -> DB : 锁定场次，保存取消原因，创建退款批次
+  Cancel -> DB : 保存原票状态并停止相关候补和转赠\n票据失效，释放占位，保留历史核销记录
+  Cancel -> DB : 保存通知和审计，提交事务
+end
+
+opt 主办方原因且管理员在启动前申请调整
+  Admin -> Cancel : 提交已检票退款比例和理由
+  Cancel -> DB : 检查批次未启动，保存比例和理由
+end
+
+Admin -> Cancel : 启动退款批次
+Cancel -> DB : 锁定场次和批次
+alt 批次已启动
+  DB --> Cancel : 返回已有退款记录
+else 批次未启动
+  alt 非主办方原因
+    Cancel -> Cancel : 已检票付费票按 100% 计算\n未启动的旧批次也采用 100%
+  else 主办方原因
+    Cancel -> Cancel : 采用已设置的比例，默认 100%
+  end
+  Cancel -> DB : 冻结比例，核对原支付流水和已退金额\n每张符合条件的票生成唯一退款记录
+  note right of DB
+    免费票和未支付票无退款。
+    完全结束后取消无新增退款。
+    场次取消、退款和核销历史分别记录。
+  end note
+  Cancel -> DB : 保存批次通知和审计，提交事务
+end
+Cancel --> Admin : 返回退款记录
+
+loop 对待退款记录执行模拟，失败可重试同一记录
+  Admin -> Refund : 提交模拟退款结果
+  Refund -> DB : 保存渠道结果
+  Refund -> DB : 在独立事务应用结果，关联原支付账户\n更新退款状态并保存通知和审计
+  Refund --> Admin : 返回退款记录，票据仍保持失效
+end
+@enduml

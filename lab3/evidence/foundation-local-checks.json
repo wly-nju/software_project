@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pylint",
+        "src/ticketing",
+        "tests"
+      ],
+      "exit_code": 0,
+      "stdout": "\n------------------------------------\nYour code has been rated at 10.00/10\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "stdout": "GUI_SMOKE_OK: Tk窗口和基础控件初始化成功。\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  ]
+}

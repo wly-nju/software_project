@@ -1,0 +1,218 @@
+\documentclass[UTF8,zihao=-4,fontset=windows]{ctexart}
+\usepackage[a4paper,top=21mm,bottom=22mm,left=22mm,right=22mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setmainfont{Times New Roman}
+\definecolor{inkblue}{HTML}{21466E}
+\definecolor{softblue}{HTML}{52718E}
+\ctexset{section={format=\Large\bfseries\color{inkblue}},subsection={format=\large\bfseries}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{15pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{pdftitle={实验三 软件实现与构建 活动票务与报名系统},pdfauthor={万连勇},pdfsubject={实验报告 1.0.1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{softblue} 软件工程实验三}
+\fancyhead[R]{\small\color{softblue} 活动票务与报名系统}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering\vspace*{34mm}
+{\Large\color{softblue} 软件工程实验报告\par}
+\vspace{9mm}
+{\Huge\bfseries 实验三\par}
+\vspace{4mm}
+{\LARGE\bfseries 软件实现与构建\par}
+\vspace{16mm}
+{\color{inkblue}\rule{0.64\linewidth}{0.65pt}\par}
+\vspace{10mm}
+{\LARGE\color{inkblue} 活动票务与报名系统\par}
+\vspace{25mm}
+\begin{tabular}{r@{\hspace{8mm}}l}
+姓名 & 万连勇 \\[4mm]
+学号 & 241820015 \\[4mm]
+软件版本 & 1.0.1 \\[4mm]
+实现形式 & Python 桌面应用
+\end{tabular}
+\vfill
+{\small Python 3.11 \enspace·\enspace Tkinter \enspace·\enspace SQLAlchemy \enspace·\enspace MySQL\par}
+\end{titlepage}
+
+\section{项目范围与实现结构}
+
+本实验依据实验一最终需求和实验二的统一建模语言（UML）设计，实现活动票务与报名系统。系统支持活动发布、免费报名、收费购票、候补、退票、转赠、检票、统计导出及审计。购票人、组织者、检票员、平台管理员在桌面端使用同一套应用服务。支付、退款、微信功能和实名校验按本地模拟流程实现，使用合成资料进行验证。
+
+\subsection{开发环境与分层}
+
+采用 Python 3.11.9、Tkinter、SQLAlchemy 和本机 MySQL 8.0.43。Tkinter 负责表单、列表及结果提示。应用服务负责权限检查、规则判断和事务提交。领域层集中定义订单、子票、场次和授权等状态。基础设施层负责数据表、数据库连接、加密资料和本地离线缓存。MySQL 结构为 revision 4，共 40 张表，升级通过增量迁移保留原有数据。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{p{30mm}YY}
+\toprule
+层次 & 主要入口或目录 & 工作内容 \\\midrule
+交互 & \texttt{ui/workbench.py}，\texttt{api.py} & 桌面工作台和本机回环接口调用同一套服务。耗时业务由后台执行，界面线程显示接收与处理结果。\\
+应用 & \texttt{application/runtime.py} 及各业务服务 & 组合依赖，校验当前用户及操作范围，安排事务和恢复任务。\\
+领域 & \texttt{domain/access.py}、\texttt{catalog.py}、\texttt{orders.py} & 表达授权、票种、主订单、子票和状态转换。\\
+基础设施 & \texttt{infrastructure/tables/}、\texttt{offline.py} & 实施数据库约束和持久化，保存离线设备的加密资料及事件。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{角色与访问范围}
+
+参与者操作本人或代购关联的订单及观演人资料。组织者只能管理获授权的活动，发布前须完成审批。检票员只能处理授权场次，在线与离线页面按业务所需展示字段。平台管理员负责授权、审批、取消退款和异常复核。受保护操作每次由服务重新校验权限，界面上的入口显示用于引导操作。
+
+需求基线为 Git 标签 \texttt{lab1-final}，实验二设计基线采用提交 \texttt{b443b566}。实验三在 \texttt{UML/} 保存实验二图的副本，另补应用服务类图及 1.0.1 取消退款时序图。需求、模块、源码和测试的对应表存于 \texttt{evidence/requirements-coverage.json}。
+
+\clearpage
+\section{从 UML 设计到源码}
+
+组件图确定模块职责和依赖，类图确定实体、值及关联，时序图确定用例的调用顺序、事务范围和失败路径。实现时先把图中的角色、状态和允许转换写成服务入口及规则，再落实主外键、库存约束和回归场景。下表路径以 \texttt{src/ticketing/application/} 为基准。
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{p{42mm}>{\raggedright\arraybackslash}p{41mm}Y}
+\toprule
+设计模块 & 对应源码 & 落实方式 \\\midrule
+M01 身份及权限 & \texttt{auth.py}、\texttt{identities.py} & 独立管理员及普通账号，对指定活动和场次授权。\\
+M02 活动配置 & \texttt{catalog.py}、\texttt{changes.py} & 维护场次、票种、区域和座位，按状态审核发布及核心变更。\\
+M03 查询与提醒 & \texttt{search.py}、\texttt{availability.py} & 按条件筛选活动，从已提交状态计算余量。\\
+M04 订单、票据与支付 & \texttt{booking.py}、\texttt{payments.py}、\texttt{ticket\_store.py} & 按主订单整组下单，记录票价快照，控制占位、支付与超时。\\
+M05 候补递补 & \texttt{waitlist.py} & 持久化顺位，在释放名额或通过扩容后优先递补。\\
+M06 退款与取消 & \texttt{refunds.py}、\texttt{cancellations.py} & 审批取消、批次冻结比例、原路模拟退款，追踪失败重试。\\
+M07 转赠 & \texttt{transfers.py} & 校验场次时限及持票资格，成功后更换凭证。\\
+M08 检票与复核 & \texttt{checkins.py} & 在线核销、离线事件同步、异常复核和缺席更正。\\
+M09 通知 & \texttt{notifications.py} & 保存站内消息及模拟订阅推送结果。\\
+M10 名单与统计 & \texttt{reports.py} & 组合筛选，按角色控制字段可见性并导出 CSV。\\
+M11 审计与查询 & \texttt{context.py}、\texttt{reports.py} & 业务事务写入审计，管理员可查询和归档。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{主订单及子票的落地}
+
+\texttt{domain/orders.py} 将一笔购买建模为主订单 \texttt{Order} 及 1 至 4 张子票 \texttt{Ticket}。主订单保存购买人和支付期限，子票保存观演人、票种、成交价、座位及票务状态。支付关联主订单，退款记录同时关联原支付流水及对应子票。这个关系对应实验二核心类图和订单时序图，也使一笔订单中的不同子票能分别完成核销、退票或失效。
+
+\texttt{BookingService.create\_order()} 按请求号防止重复提交，在事务中检查同场次身份占位、座位及容量。任何一张票校验失败时整单回滚。收费子票占位后有 15 分钟支付期限，免费子票立即报名。\texttt{PaymentService} 先保存模拟渠道结果，再应用票据状态变更。迟到的支付结果触发原路异常退款，既有出票结果保持可追溯。
+
+\clearpage
+\section{关键边界与实现调整}
+
+\subsection{取消与退款批次}
+取消用例先使相关票据失效，保存原票状态和核销历史。管理员启动退款批次后，服务按票据资格、冻结比例和已退金额计算应退额。进行中因非主办方原因取消时，已检票付费票按 100\% 计算，遗留未启动批次也采用此规则。主办方原因取消的已检票付费票默认全额，批次启动前允许管理员按规定调整并留下审计。退款重试使用原退款记录和原支付账户。
+
+\begin{center}
+\includegraphics[width=0.86\linewidth,height=161mm,keepaspectratio]{../UML/13_实现时序图_取消与退款批次.png}
+\par\small 图 1\quad 1.0.1 场次取消与退款实现时序图
+\end{center}
+
+\clearpage
+\section{同步、构建与运行结果}
+
+\subsection{离线核销与后续同步}
+检票人在授权场次下载加密资料，离线时在允许检票时段记录事件。恢复联网后，服务按设备事件号逐条处理，在提交完成后确认同步结果。场次结束后恰好 24 小时提交仍在期限内。逾期记录进入管理员复核，避免将过期或冲突记录直接计为有效核销。
+
+\subsection{源码规模及构建方法}
+统计 \texttt{code/src/ticketing/} 下 59 个 Python 文件，共 12,152 个物理行。扣除空行、纯注释及文档字符串行后，共 10,576 行。统计范围为实际应用源码，测试、验证脚本、SQL 和构建文件另计。Tkinter 界面以 Python 代码实现，代码量未计入 GUI 设计工具生成物。
+
+Python 项目用 \texttt{pyproject.toml} 声明依赖和入口。安装开发依赖后，在 \texttt{code/} 目录构建源码包和 wheel。本地配置与实验数据库已初始化时，可按下列命令验证并启动。
+\begin{verbatim}
+.\.venv\Scripts\python.exe -m pytest -q --mysql --mysql-race
+.\.venv\Scripts\python.exe -m pylint src/ticketing tests scripts
+.\.venv\Scripts\python.exe -m build --no-isolation --sdist
+.\.venv\Scripts\python.exe -m build --no-isolation --wheel
+.\.venv\Scripts\python.exe -m ticketing gui
+\end{verbatim}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{p{34mm}Y}
+\toprule
+1.0.1 核验项 & 实际结果 \\\midrule
+自动化回归 & 147 项通过，耗时 117.76 秒，含真实 MySQL 及库存竞争测试。四项专项覆盖全额退款及旧批次、离线同步期限及逾期复核。\\
+代码风格 & Pylint 9.92/10，0 个错误和 0 个警告，保留复杂度、行长等检查提示。\\
+构建与安装 & 源码包与 wheel 构建成功。独立环境导入的 59 个应用文件与源码一致，10 个桌面页面、本机数据库、本地 HTTP 和二维码检查通过。\\
+桌面真人功能验收 & 操作者确认 6 项通过，覆盖账号准备、活动发布、购票支付、检票同步、取消退款、名单导出及权限。首次使用者的逐人结果及耗时尚未记录。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section{大模型辅助与修正过程}
+
+\subsection{如何把需求交给模型}
+将实验一需求、实验二 UML 和已确认业务规则作为输入，按模块拆分任务。先明确服务入口的权限、数据及状态转换，再实现事务、界面和异常分支，最后用用例对照预期结果。大模型参与了 Python 实现、SQL 定义、桌面界面、测试及文档整理。退款比例、模拟渠道和桌面验收范围由用户确认，业务走查结果来自实际操作者反馈。
+
+\subsection{生成结果与实际预期不一致时的处理}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{p{31mm}YY}
+\toprule
+检查场景 & 实际发现 & 修正及验证 \\\midrule
+活动列表性能 & 1.0.0 优化前，活动列表在压测中平均响应约 3 秒，超出需求阈值。 & 增加只读公开数据快照缓存，结合已提交审计记录与时间边界失效。保留首次失败数据，并复测写入、取消、截止及负载场景。\\
+相同显示标签 & 两个场次城市、场馆及时间相同，检票页用标签作键时会覆盖一条。同名同价票种也有相同风险。 & 给显示项增加可区分的序号，选择后仍使用真实标识。加入同名场次和票种用例。\\
+非主办方取消 & 需求未确认时，旧批次使用 0\% 占位，程序阻止涉及已检票付费票的退款启动。 & 规则确认后改为全额，并在冻结时处理旧批次，验证原账户退款、拒绝下调及失败重试。\\
+Windows 构建 & 初次在临时目录解包再构建 wheel 时触发 WinError 650。 & 分别构建源码包和 wheel，在独立环境安装后核对包内文件和运行结果。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+生成代码的检查依靠业务用例、数据库约束、静态检查和人工操作互相验证。遇到不明确规则时，补充具体例子，如支付恰好到期、跨账号重复占位、离线记录超过同步期限，再根据反馈更新规则与用例。开发过程保存在 \texttt{AI交互记录.md}。本报告依据助教更新后允许 AI 辅助的要求，由 AI 整理初稿，供本人核对。
+
+\subsection{性能与恢复记录的适用版本}
+1.0.0 在 16 核、约 32 GB 内存的本地 SSD 环境完成四类接口的 9,900 次正式请求，各组成功率为 100\%。列表、详情、下单、核销的三轮平均耗时均值分别为 26.54、13.67、32.32、30.47 ms，相应 P99 均值为 224.84、34.34、61.52、69.34 ms。实际硬件与原 8 核、16 GB 基准有差异。进程崩溃恢复验证也来自 1.0.0，覆盖下单、支付结果和离线上传三种场景。1.0.1 的验收采用前页的回归及安装结果。
+
+\clearpage
+\section{Git 代码管理与证据索引}
+
+沿用远程仓库 \url{https://github.com/wly-nju/software_project}。本地分支为 \texttt{main}，远程配置为 \texttt{origin}，使用 SSH 地址关联 GitHub。下表来源为本地 Git 查询，\texttt{origin/main} 是本地记录的远程跟踪引用。
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{p{35mm}Y}
+\toprule
+检查信息 & 实际记录 \\\midrule
+需求标签 & \texttt{lab1-final} \\
+实验二提交 & \texttt{b443b56659411db7806e771e7f78048fab1ee30a} \\
+当前提交 & \texttt{74ab5a8b9363007e68dd476835b05c3f8c4e33bf} \\
+当前跟踪情况 & 本地 \texttt{HEAD} 和 \texttt{origin/main} 均指向 \texttt{74ab5a8}，该次提交为实验三工程搭建与 MySQL 专用库验证。\\
+1.0.1 源码和报告 & 当前在本地工作区，待本人提交并推送后用实际提交号更新本表。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+用于检查仓库配置和提交历史的命令如下。
+\begin{verbatim}
+git remote get-url origin
+git branch -vv
+git log --oneline -4
+git status --short -- lab3
+\end{verbatim}
+
+报告、UML 和源码均位于 \texttt{lab3/}。本机使用的数据库密码配置、加密密钥、离线缓存和虚拟环境已设置 Git 忽略规则。提交包应使用源码和示例配置，部署时由使用者自行准备本地参数。
+
+\subsection{核验依据}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{p{30mm}Y}
+\toprule
+内容 & 项目文件 \\\midrule
+需求和设计 & \texttt{requirements.md}、实验二 UML、\texttt{lab3/UML/} 实现补图。\\
+构建和运行 & \texttt{release-1.0.1-regression.json}、\texttt{release-1.0.1-rebuild.json}、\texttt{release-1.0.1-install.json}。\\
+真人验收 & \texttt{桌面真人验收记录.txt}。\\
+历史性能及恢复 & \texttt{complete-performance-release.json}、\texttt{performance-hardware.json}、\texttt{complete-recovery.json}。\\
+辅助开发过程 & \texttt{AI交互记录.md} 与 \texttt{requirements-coverage.json}。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+以上 JSON 和真人记录位于 \texttt{lab3/evidence/}。实验报告格式以《实验三：软件实现与构建》任务书及助教更新要求为依据。
+
+\end{document}

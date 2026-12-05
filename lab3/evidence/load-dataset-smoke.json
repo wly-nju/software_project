@@ -1,0 +1,11 @@
+{
+  "dataset": {
+    "users": 4,
+    "activities": 2,
+    "sessions": 4,
+    "types_per_session": 3,
+    "registration_records": 8
+  },
+  "http_list_ok": true,
+  "cleanup_preserved_original": true
+}

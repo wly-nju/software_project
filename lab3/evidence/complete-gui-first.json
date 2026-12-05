@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "method": "real Tk callbacks and MySQL; synthetic data; hidden windows",
+  "checks": [
+    "password GUI login, private password clear, organizer/checker/participant permissions",
+    "activity selection, spectator selection, cart submission, real service simulated payment"
+  ],
+  "original_records_preserved": true
+}

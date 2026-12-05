@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-30",
+  "method": "actual os._exit in separate backend child processes",
+  "scenarios": [
+    {
+      "name": "order_transaction_crash",
+      "worker_exit": 73,
+      "recovered_seconds": 0.43700000003445894,
+      "once_only_order_and_claim": true
+    },
+    {
+      "name": "durable_payment_result_crash_and_duplicates",
+      "worker_exit": 74,
+      "recovered_seconds": 0.40700000000651926,
+      "one_effective_credential_and_claim": true
+    },
+    {
+      "name": "offline_upload_process_crash",
+      "worker_exit": 75,
+      "recovered_seconds": 0.4220000000204891,
+      "one_effective_checkin_per_ticket": true,
+      "encrypted_local_queue_recovered": true
+    }
+  ],
+  "passed": true,
+  "original_records_preserved": true
+}

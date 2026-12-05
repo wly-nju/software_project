@@ -1,0 +1,6 @@
+{
+  "date": "2026-11-30",
+  "command": "python -m pytest --mysql -q --tb=short",
+  "exit_code": 0,
+  "output": "............................................................             [100%]\n60 passed in 33.52s\n"
+}

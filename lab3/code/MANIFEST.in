@@ -1,8 +1,13 @@
 include .editorconfig
 include config.example.toml
+include security.example.toml
 include requirements.lock
-recursive-include scripts *.ps1
-recursive-include sql *.example.sql README.md
+recursive-include scripts *.ps1 *.py
+recursive-include tests *.py
+recursive-include sql *.sql README.md
 exclude config.local.toml
+exclude security.local.toml
+exclude *.local.sqlite
+exclude *.local.sqlite-*
 recursive-exclude sql *.local.sql
 global-exclude *.py[cod]

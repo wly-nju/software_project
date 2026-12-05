@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "module_path": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Lib\\site-packages\\ticketing",
+  "installed_source_files": 59,
+  "installed_sources_match": true,
+  "python": "3.11.9",
+  "artifacts": {
+    "wheel": {
+      "name": "ticketing_lab3-1.0.0-py3-none-any.whl",
+      "bytes": 160005,
+      "sha256": "c3464624fd1c55e5597dd2a6d05115d8290941e3aa9a3135517946706dde0b00",
+      "private_files_absent": true
+    },
+    "sdist": {
+      "name": "ticketing_lab3-1.0.0.tar.gz",
+      "bytes": 186015,
+      "sha256": "d4779caf5e0784697bb9953a50c5066fef04167c1d95d92ee54f93e476339eea",
+      "private_files_absent": true
+    }
+  },
+  "sdist_verified_source_test_script_sql_files": 86,
+  "actual_qr_encode_decode": true,
+  "schema": {
+    "revision": 4,
+    "tables": 40,
+    "signature_matches": true
+  },
+  "database_row_counts": {
+    "identities": 0,
+    "schema_revisions": 4,
+    "security_bindings": 3,
+    "users": 0,
+    "audit_logs": 0,
+    "events": 0,
+    "notifications": 0,
+    "user_profiles": 0,
+    "user_spectators": 0,
+    "change_requests": 0,
+    "event_details": 0,
+    "event_media": 0,
+    "notification_deliveries": 0,
+    "reminder_subscriptions": 0,
+    "sessions": 0,
+    "cancellation_requests": 0,
+    "offline_bundles": 0,
+    "orders": 0,
+    "refund_batches": 0,
+    "role_grants": 0,
+    "session_policies": 0,
+    "session_zones": 0,
+    "payments": 0,
+    "session_seats": 0,
+    "ticket_types": 0,
+    "payment_results": 0,
+    "tickets": 0,
+    "absences": 0,
+    "active_claims": 0,
+    "cancelled_tickets": 0,
+    "checkins": 0,
+    "corrections": 0,
+    "credentials": 0,
+    "offline_events": 0,
+    "refunds": 0,
+    "ticket_origins": 0,
+    "transfers": 0,
+    "wait_entries": 0,
+    "refund_cases": 0,
+    "refund_results": 0
+  },
+  "installed_loopback_api": true,
+  "hidden_desktop_pages": 10,
+  "passed": true
+}

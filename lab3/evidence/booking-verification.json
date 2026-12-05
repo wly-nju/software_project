@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-30",
+  "version": "0.4.0",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "--mysql",
+        "--mysql-race",
+        "-q",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 89.782,
+      "stdout": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed in 87.00s (0:01:27)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pylint",
+        "src/ticketing",
+        "tests"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 63.609,
+      "stdout": "\n--------------------------------------------------------------------\nYour code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.359,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.25,
+      "stdout": "GUI_SMOKE_OK: 登录、活动、下单、支付、授权和消息页面初始化成功。\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.578,
+      "stdout": "No broken requirements found.\n",
+      "stderr": ""
+    }
+  ]
+}

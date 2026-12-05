@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stdout": "...............F......                                                   [100%]\n================================== FAILURES ===================================\n__________ test_core_change_reject_abandon_then_postpone_full_refund __________\ntests\\test_workflows_mysql.py:291: in test_core_change_reject_abandon_then_postpone_full_refund\n    refund = env[\"refunds\"].request(token(env), [ticket[\"id\"]], str(uuid4()))[0]\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\ticketing\\application\\refunds.py:125: in request\n    ratio, amount = self.quote_locked(connection, session, ticket)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\ticketing\\application\\refunds.py:82: in quote_locked\n    raise StateConflict(\"到开演前24小时及以后不接受普通退票。\")\nE   ticketing.domain.common.StateConflict: 到开演前24小时及以后不接受普通退票。\n=========================== short test summary info ===========================\nFAILED tests/test_workflows_mysql.py::test_core_change_reject_abandon_then_postpone_full_refund\n1 failed, 21 passed in 62.43s (0:01:02)\n",
+  "stderr": ""
+}

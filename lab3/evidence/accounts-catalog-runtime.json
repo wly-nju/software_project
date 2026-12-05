@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-30",
+  "version": "0.3.0",
+  "installed_checks": [
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "0.3.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-c",
+        "import ticketing; print(ticketing.__file__)"
+      ],
+      "exit_code": 0,
+      "stdout": "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Lib\\site-packages\\ticketing\\__init__.py\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: __main__.py [-h] [--version] [--config CONFIG]\n                   {doctor,db-check,schema-init,schema-status,init-admin,schema-export,gui}\n                   ...\n\n票遇 · 实验三工程\n\npositional arguments:\n  {doctor,db-check,schema-init,schema-status,init-admin,schema-export,gui}\n    doctor              检查Python及依赖，不读取数据库密码\n    db-check            读取本地配置并执行只读数据库检查\n    schema-init         在空实验库建立基础表；匹配版本可重复执行\n    schema-status       只读查看基础表和版本标记\n    init-admin          本机首次预置管理员；交互输入密码\n    schema-export       导出供审查的MySQL建表SQL，不连接数据库\n    gui                 启动桌面工程壳\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n  --config CONFIG\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "gui",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "stdout": "GUI_SMOKE_OK: 登录、活动、授权和日志页面初始化成功。\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "schema-export",
+        "--output",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\artifacts\\accounts-catalog-install\\schema.sql"
+      ],
+      "exit_code": 0,
+      "stdout": "SQL_EXPORTED\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-c",
+        "\nfrom pathlib import Path\nimport sys\nimport time\nimport tkinter as tk\nfrom ticketing.ui.workbench import Workbench\nroot = tk.Tk()\nroot.withdraw()\napp = Workbench(root, Path(sys.argv[1]))\ntry:\n    app.connect()\n    deadline = time.monotonic() + 18\n    while time.monotonic() < deadline:\n        root.update()\n        if app.publisher is not None:\n            app.publisher.stop()\n        if not app.runner.busy:\n            break\n        time.sleep(0.01)\n    assert app._services is not None and not app.runner.busy, app.status.get()\n    print('LIVE_GUI_CONNECTED: hidden desktop, real database, public list loaded; scheduler stopped before first scan')\nfinally:\n    app.close()\n",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\config.local.toml"
+      ],
+      "exit_code": 0,
+      "stdout": "LIVE_GUI_CONNECTED: hidden desktop, real database, public list loaded; scheduler stopped before first scan\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\.verify-venv\\Scripts\\python.exe",
+        "-m",
+        "ticketing",
+        "--config",
+        "C:\\Users\\24182\\Desktop\\软件工程\\lab1\\活动票务与报名系统\\lab3\\code\\config.local.toml",
+        "schema-status"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ok\": true, \"initialized\": true, \"revision\": 1, \"tables\": [\"active_claims\", \"audit_logs\", \"credentials\", \"events\", \"identities\", \"orders\", \"payments\", \"role_grants\", \"schema_revisions\", \"session_seats\", \"session_zones\", \"sessions\", \"ticket_types\", \"tickets\", \"user_spectators\", \"users\"], \"missing_tables\": [], \"signature_matches\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "wheel_python_matches_source": true,
+  "sdist_all_tests_present": true,
+  "private_config_excluded": true,
+  "schema": {
+    "initialized": true,
+    "revision": 1,
+    "tables": [
+      "active_claims",
+      "audit_logs",
+      "credentials",
+      "events",
+      "identities",
+      "orders",
+      "payments",
+      "role_grants",
+      "schema_revisions",
+      "session_seats",
+      "session_zones",
+      "sessions",
+      "ticket_types",
+      "tickets",
+      "user_spectators",
+      "users"
+    ],
+    "missing_tables": [],
+    "signature_matches": true
+  },
+  "row_counts_after_tests": {
+    "identities": 0,
+    "schema_revisions": 1,
+    "users": 0,
+    "audit_logs": 0,
+    "events": 0,
+    "user_spectators": 0,
+    "sessions": 0,
+    "orders": 0,
+    "role_grants": 0,
+    "session_zones": 0,
+    "payments": 0,
+    "session_seats": 0,
+    "ticket_types": 0,
+    "tickets": 0,
+    "active_claims": 0,
+    "credentials": 0
+  },
+  "synthetic_records_rolled_back": true,
+  "production_admin_not_provisioned_by_agent": true,
+  "application_source_physical_lines": 2678,
+  "application_nonblank_noncomment_nondocstring_lines": 2071,
+  "line_count_excludes_tests_and_generated_sql": true,
+  "artifacts": [
+    {
+      "name": "ticketing_lab3-0.3.0-py3-none-any.whl",
+      "bytes": 54534,
+      "sha256": "04c977215c5626a52b36e918e02b78539dc4be855a35621f3ee5c4f88b3f5c82"
+    },
+    {
+      "name": "ticketing_lab3-0.3.0.tar.gz",
+      "bytes": 67558,
+      "sha256": "d966eac221083e80f0f8c061bb21f7a87cfec2d2f7506264330c9737bf991d30"
+    }
+  ]
+}
