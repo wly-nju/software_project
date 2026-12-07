@@ -1,0 +1,48 @@
+{
+  "replayed_inputs": [
+    {
+      "kind": "overflow_lower",
+      "sample": "first_input",
+      "input": "0001-01-01T12:03:00+14:00",
+      "outcome": "unexpected_exception",
+      "exception": "OverflowError",
+      "message": "date value out of range",
+      "file": "base.py",
+      "line": 37,
+      "function": "process_bind_param"
+    },
+    {
+      "kind": "overflow_lower",
+      "sample": "minimized_input",
+      "input": "0001-01-01T00:00:00+00:01",
+      "outcome": "unexpected_exception",
+      "exception": "OverflowError",
+      "message": "date value out of range",
+      "file": "base.py",
+      "line": 37,
+      "function": "process_bind_param"
+    },
+    {
+      "kind": "overflow_upper",
+      "sample": "first_input",
+      "input": "9999-12-31T19:47:00-09:46",
+      "outcome": "unexpected_exception",
+      "exception": "OverflowError",
+      "message": "date value out of range",
+      "file": "base.py",
+      "line": 37,
+      "function": "process_bind_param"
+    },
+    {
+      "kind": "overflow_upper",
+      "sample": "minimized_input",
+      "input": "9999-12-31T14:00:00-10:00",
+      "outcome": "unexpected_exception",
+      "exception": "OverflowError",
+      "message": "date value out of range",
+      "file": "base.py",
+      "line": 37,
+      "function": "process_bind_param"
+    }
+  ]
+}

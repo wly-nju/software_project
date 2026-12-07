@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "9c603d7125580432650822647b414016d5ea6665",
+  "python": "3.11.9",
+  "hypothesis": "6.151.9",
+  "examples_per_target": 2500,
+  "seeds": {
+    "amount": 20261207,
+    "timestamp": 20261208,
+    "shrink": 20261209
+  },
+  "amount_outcomes": {
+    "accepted": 468,
+    "business_rejected": 2032
+  },
+  "timestamp_outcomes": {
+    "accepted": 2124,
+    "business_rejected": 311,
+    "overflow_lower": 50,
+    "overflow_upper": 15
+  },
+  "crashes": [
+    {
+      "kind": "overflow_lower",
+      "first_input": "0001-01-01T12:03:00+14:00",
+      "minimized_input": "0001-01-01T00:00:00+00:01"
+    },
+    {
+      "kind": "overflow_upper",
+      "first_input": "9999-12-31T19:47:00-09:46",
+      "minimized_input": "9999-12-31T14:00:00-10:00"
+    }
+  ]
+}
