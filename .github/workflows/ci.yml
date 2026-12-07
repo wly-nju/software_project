@@ -1,0 +1,42 @@
+name: Lab 4 Unit Tests
+
+on:
+  # Test main after a push and test proposed changes before merge.
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Python 3.11 unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install virtual display tools
+        # The Tk desktop tests create a window even though it stays hidden.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+
+      - name: Install project and test dependencies
+        run: python -m pip install './lab3/code[dev]'
+
+      - name: Run all unit tests
+        # MySQL tests use a separate, explicitly provisioned local database.
+        run: >-
+          xvfb-run -a python -m pytest -c lab3/code/pyproject.toml --rootdir=.
+          -m 'not mysql and not mysql_race' lab3/code/tests lab4/test/unit
