@@ -1,0 +1,14 @@
+============================= test session starts =============================
+collecting ... collected 1 item
+
+lab4/test/integration/test_paid_waitlist_flow.py::test_paid_booking_refund_promotes_and_checks_in_waiter Booking/payment: order confirmed, ticket registered, amount 10.00, occupied 1/1
+Waitlist: sold-out order rejected, repeated join returned the same entry, occupied 1/1
+Refund pending: 9.00 quoted on 10.00, first ticket still occupies the place
+Promotion: refund succeeded once, first credential revoked, second order pending with 15-minute deadline, one notice
+Check-in: refunded credential rejected, promoted credential admitted, duplicate scan reused the single fact
+Reporting: checked in 1, refunded 1, occupied 1/1, waiting 0, masked CSV rows 1, matching audit events 6
+PASSED
+Rollback verified on MySQL 8.0.43: zero tracked rows remained in 13 tables
+
+
+============================== 1 passed in 4.36s ==============================
