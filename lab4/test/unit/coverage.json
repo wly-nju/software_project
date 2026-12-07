@@ -1,0 +1,1952 @@
+{
+    "meta": {
+        "format": 3,
+        "version": "7.10.7",
+        "timestamp": "2026-12-07T11:46:49.695215",
+        "branch_coverage": true,
+        "show_contexts": false
+    },
+    "files": {
+        "lab3\\code\\src\\ticketing\\application\\refunds.py": {
+            "executed_lines": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                8,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                23,
+                24,
+                25,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                37,
+                38,
+                40,
+                42,
+                43,
+                45,
+                80,
+                119,
+                121,
+                122,
+                125,
+                131,
+                132,
+                133,
+                135,
+                136,
+                137,
+                138,
+                139,
+                144,
+                145,
+                147,
+                227,
+                228,
+                239,
+                240,
+                266,
+                330,
+                343,
+                423,
+                424,
+                442
+            ],
+            "summary": {
+                "covered_lines": 57,
+                "num_statements": 216,
+                "percent_covered": 20.89041095890411,
+                "percent_covered_display": "21",
+                "missing_lines": 159,
+                "excluded_lines": 0,
+                "num_branches": 76,
+                "num_partial_branches": 0,
+                "covered_branches": 4,
+                "missing_branches": 72
+            },
+            "missing_lines": [
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                60,
+                61,
+                66,
+                67,
+                68,
+                71,
+                78,
+                82,
+                83,
+                84,
+                85,
+                86,
+                87,
+                92,
+                93,
+                94,
+                95,
+                100,
+                101,
+                102,
+                110,
+                117,
+                149,
+                150,
+                151,
+                152,
+                153,
+                154,
+                155,
+                156,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                173,
+                174,
+                175,
+                176,
+                177,
+                178,
+                179,
+                180,
+                183,
+                184,
+                185,
+                191,
+                192,
+                193,
+                194,
+                195,
+                196,
+                197,
+                209,
+                214,
+                217,
+                224,
+                225,
+                230,
+                235,
+                236,
+                237,
+                242,
+                245,
+                246,
+                247,
+                248,
+                259,
+                264,
+                270,
+                271,
+                272,
+                273,
+                274,
+                275,
+                276,
+                277,
+                278,
+                279,
+                282,
+                285,
+                286,
+                287,
+                288,
+                291,
+                296,
+                297,
+                298,
+                299,
+                300,
+                305,
+                311,
+                316,
+                324,
+                325,
+                326,
+                327,
+                328,
+                332,
+                333,
+                334,
+                335,
+                338,
+                339,
+                340,
+                341,
+                345,
+                348,
+                351,
+                354,
+                355,
+                356,
+                361,
+                362,
+                363,
+                364,
+                371,
+                372,
+                373,
+                382,
+                387,
+                388,
+                393,
+                398,
+                399,
+                400,
+                401,
+                402,
+                410,
+                421,
+                426,
+                427,
+                432,
+                433,
+                434,
+                435,
+                436,
+                437,
+                438,
+                439,
+                440,
+                444,
+                445,
+                446,
+                458,
+                459,
+                460
+            ],
+            "excluded_lines": [],
+            "executed_branches": [
+                [
+                    125,
+                    131
+                ],
+                [
+                    125,
+                    132
+                ],
+                [
+                    137,
+                    138
+                ],
+                [
+                    137,
+                    139
+                ]
+            ],
+            "missing_branches": [
+                [
+                    51,
+                    52
+                ],
+                [
+                    51,
+                    53
+                ],
+                [
+                    53,
+                    60
+                ],
+                [
+                    53,
+                    61
+                ],
+                [
+                    85,
+                    86
+                ],
+                [
+                    85,
+                    87
+                ],
+                [
+                    92,
+                    93
+                ],
+                [
+                    92,
+                    94
+                ],
+                [
+                    94,
+                    95
+                ],
+                [
+                    94,
+                    101
+                ],
+                [
+                    151,
+                    152
+                ],
+                [
+                    151,
+                    153
+                ],
+                [
+                    159,
+                    160
+                ],
+                [
+                    159,
+                    168
+                ],
+                [
+                    161,
+                    162
+                ],
+                [
+                    161,
+                    163
+                ],
+                [
+                    163,
+                    164
+                ],
+                [
+                    163,
+                    167
+                ],
+                [
+                    165,
+                    163
+                ],
+                [
+                    165,
+                    166
+                ],
+                [
+                    173,
+                    174
+                ],
+                [
+                    173,
+                    175
+                ],
+                [
+                    177,
+                    178
+                ],
+                [
+                    177,
+                    195
+                ],
+                [
+                    183,
+                    184
+                ],
+                [
+                    183,
+                    185
+                ],
+                [
+                    185,
+                    191
+                ],
+                [
+                    185,
+                    192
+                ],
+                [
+                    196,
+                    197
+                ],
+                [
+                    196,
+                    225
+                ],
+                [
+                    235,
+                    236
+                ],
+                [
+                    235,
+                    237
+                ],
+                [
+                    245,
+                    246
+                ],
+                [
+                    245,
+                    247
+                ],
+                [
+                    274,
+                    275
+                ],
+                [
+                    274,
+                    276
+                ],
+                [
+                    277,
+                    278
+                ],
+                [
+                    277,
+                    279
+                ],
+                [
+                    285,
+                    286
+                ],
+                [
+                    285,
+                    287
+                ],
+                [
+                    287,
+                    288
+                ],
+                [
+                    287,
+                    291
+                ],
+                [
+                    296,
+                    297
+                ],
+                [
+                    296,
+                    299
+                ],
+                [
+                    297,
+                    298
+                ],
+                [
+                    297,
+                    316
+                ],
+                [
+                    299,
+                    300
+                ],
+                [
+                    299,
+                    311
+                ],
+                [
+                    324,
+                    325
+                ],
+                [
+                    324,
+                    326
+                ],
+                [
+                    326,
+                    327
+                ],
+                [
+                    326,
+                    328
+                ],
+                [
+                    339,
+                    340
+                ],
+                [
+                    339,
+                    341
+                ],
+                [
+                    354,
+                    355
+                ],
+                [
+                    354,
+                    356
+                ],
+                [
+                    356,
+                    361
+                ],
+                [
+                    356,
+                    362
+                ],
+                [
+                    363,
+                    364
+                ],
+                [
+                    363,
+                    373
+                ],
+                [
+                    371,
+                    372
+                ],
+                [
+                    371,
+                    373
+                ],
+                [
+                    387,
+                    388
+                ],
+                [
+                    387,
+                    402
+                ],
+                [
+                    398,
+                    399
+                ],
+                [
+                    398,
+                    400
+                ],
+                [
+                    433,
+                    434
+                ],
+                [
+                    433,
+                    440
+                ],
+                [
+                    434,
+                    435
+                ],
+                [
+                    434,
+                    436
+                ],
+                [
+                    458,
+                    459
+                ],
+                [
+                    458,
+                    460
+                ]
+            ],
+            "functions": {
+                "RefundService.__init__": {
+                    "executed_lines": [
+                        42,
+                        43
+                    ],
+                    "summary": {
+                        "covered_lines": 2,
+                        "num_statements": 2,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": []
+                },
+                "RefundService.cancel_free": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 14,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 14,
+                        "excluded_lines": 0,
+                        "num_branches": 4,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 4
+                    },
+                    "missing_lines": [
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        60,
+                        61,
+                        66,
+                        67,
+                        68,
+                        71,
+                        78
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            51,
+                            52
+                        ],
+                        [
+                            51,
+                            53
+                        ],
+                        [
+                            53,
+                            60
+                        ],
+                        [
+                            53,
+                            61
+                        ]
+                    ]
+                },
+                "RefundService.cancel_pending": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 15,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 15,
+                        "excluded_lines": 0,
+                        "num_branches": 6,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 6
+                    },
+                    "missing_lines": [
+                        82,
+                        83,
+                        84,
+                        85,
+                        86,
+                        87,
+                        92,
+                        93,
+                        94,
+                        95,
+                        100,
+                        101,
+                        102,
+                        110,
+                        117
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            85,
+                            86
+                        ],
+                        [
+                            85,
+                            87
+                        ],
+                        [
+                            92,
+                            93
+                        ],
+                        [
+                            92,
+                            94
+                        ],
+                        [
+                            94,
+                            95
+                        ],
+                        [
+                            94,
+                            101
+                        ]
+                    ]
+                },
+                "RefundService.quote_locked": {
+                    "executed_lines": [
+                        121,
+                        122,
+                        125,
+                        131,
+                        132,
+                        133,
+                        135,
+                        136,
+                        137,
+                        138,
+                        139,
+                        144,
+                        145
+                    ],
+                    "summary": {
+                        "covered_lines": 13,
+                        "num_statements": 13,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "num_branches": 4,
+                        "num_partial_branches": 0,
+                        "covered_branches": 4,
+                        "missing_branches": 0
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [],
+                    "executed_branches": [
+                        [
+                            125,
+                            131
+                        ],
+                        [
+                            125,
+                            132
+                        ],
+                        [
+                            137,
+                            138
+                        ],
+                        [
+                            137,
+                            139
+                        ]
+                    ],
+                    "missing_branches": []
+                },
+                "RefundService.request": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 41,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 41,
+                        "excluded_lines": 0,
+                        "num_branches": 20,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 20
+                    },
+                    "missing_lines": [
+                        149,
+                        150,
+                        151,
+                        152,
+                        153,
+                        154,
+                        155,
+                        156,
+                        159,
+                        160,
+                        161,
+                        162,
+                        163,
+                        164,
+                        165,
+                        166,
+                        167,
+                        168,
+                        173,
+                        174,
+                        175,
+                        176,
+                        177,
+                        178,
+                        179,
+                        180,
+                        183,
+                        184,
+                        185,
+                        191,
+                        192,
+                        193,
+                        194,
+                        195,
+                        196,
+                        197,
+                        209,
+                        214,
+                        217,
+                        224,
+                        225
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            151,
+                            152
+                        ],
+                        [
+                            151,
+                            153
+                        ],
+                        [
+                            159,
+                            160
+                        ],
+                        [
+                            159,
+                            168
+                        ],
+                        [
+                            161,
+                            162
+                        ],
+                        [
+                            161,
+                            163
+                        ],
+                        [
+                            163,
+                            164
+                        ],
+                        [
+                            163,
+                            167
+                        ],
+                        [
+                            165,
+                            163
+                        ],
+                        [
+                            165,
+                            166
+                        ],
+                        [
+                            173,
+                            174
+                        ],
+                        [
+                            173,
+                            175
+                        ],
+                        [
+                            177,
+                            178
+                        ],
+                        [
+                            177,
+                            195
+                        ],
+                        [
+                            183,
+                            184
+                        ],
+                        [
+                            183,
+                            185
+                        ],
+                        [
+                            185,
+                            191
+                        ],
+                        [
+                            185,
+                            192
+                        ],
+                        [
+                            196,
+                            197
+                        ],
+                        [
+                            196,
+                            225
+                        ]
+                    ]
+                },
+                "RefundService.original_payment": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 4,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 4,
+                        "excluded_lines": 0,
+                        "num_branches": 2,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 2
+                    },
+                    "missing_lines": [
+                        230,
+                        235,
+                        236,
+                        237
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            235,
+                            236
+                        ],
+                        [
+                            235,
+                            237
+                        ]
+                    ]
+                },
+                "RefundService.create_case": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 7,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 7,
+                        "excluded_lines": 0,
+                        "num_branches": 2,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 2
+                    },
+                    "missing_lines": [
+                        242,
+                        245,
+                        246,
+                        247,
+                        248,
+                        259,
+                        264
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            245,
+                            246
+                        ],
+                        [
+                            245,
+                            247
+                        ]
+                    ]
+                },
+                "RefundService.simulate": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 29,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 29,
+                        "excluded_lines": 0,
+                        "num_branches": 18,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 18
+                    },
+                    "missing_lines": [
+                        270,
+                        271,
+                        272,
+                        273,
+                        274,
+                        275,
+                        276,
+                        277,
+                        278,
+                        279,
+                        282,
+                        285,
+                        286,
+                        287,
+                        288,
+                        291,
+                        296,
+                        297,
+                        298,
+                        299,
+                        300,
+                        305,
+                        311,
+                        316,
+                        324,
+                        325,
+                        326,
+                        327,
+                        328
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            274,
+                            275
+                        ],
+                        [
+                            274,
+                            276
+                        ],
+                        [
+                            277,
+                            278
+                        ],
+                        [
+                            277,
+                            279
+                        ],
+                        [
+                            285,
+                            286
+                        ],
+                        [
+                            285,
+                            287
+                        ],
+                        [
+                            287,
+                            288
+                        ],
+                        [
+                            287,
+                            291
+                        ],
+                        [
+                            296,
+                            297
+                        ],
+                        [
+                            296,
+                            299
+                        ],
+                        [
+                            297,
+                            298
+                        ],
+                        [
+                            297,
+                            316
+                        ],
+                        [
+                            299,
+                            300
+                        ],
+                        [
+                            299,
+                            311
+                        ],
+                        [
+                            324,
+                            325
+                        ],
+                        [
+                            324,
+                            326
+                        ],
+                        [
+                            326,
+                            327
+                        ],
+                        [
+                            326,
+                            328
+                        ]
+                    ]
+                },
+                "RefundService.deliver": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 8,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 8,
+                        "excluded_lines": 0,
+                        "num_branches": 2,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 2
+                    },
+                    "missing_lines": [
+                        332,
+                        333,
+                        334,
+                        335,
+                        338,
+                        339,
+                        340,
+                        341
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            339,
+                            340
+                        ],
+                        [
+                            339,
+                            341
+                        ]
+                    ]
+                },
+                "RefundService.apply_locked": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 24,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 24,
+                        "excluded_lines": 0,
+                        "num_branches": 12,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 12
+                    },
+                    "missing_lines": [
+                        345,
+                        348,
+                        351,
+                        354,
+                        355,
+                        356,
+                        361,
+                        362,
+                        363,
+                        364,
+                        371,
+                        372,
+                        373,
+                        382,
+                        387,
+                        388,
+                        393,
+                        398,
+                        399,
+                        400,
+                        401,
+                        402,
+                        410,
+                        421
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            354,
+                            355
+                        ],
+                        [
+                            354,
+                            356
+                        ],
+                        [
+                            356,
+                            361
+                        ],
+                        [
+                            356,
+                            362
+                        ],
+                        [
+                            363,
+                            364
+                        ],
+                        [
+                            363,
+                            373
+                        ],
+                        [
+                            371,
+                            372
+                        ],
+                        [
+                            371,
+                            373
+                        ],
+                        [
+                            387,
+                            388
+                        ],
+                        [
+                            387,
+                            402
+                        ],
+                        [
+                            398,
+                            399
+                        ],
+                        [
+                            398,
+                            400
+                        ]
+                    ]
+                },
+                "RefundService.recover": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 11,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 11,
+                        "excluded_lines": 0,
+                        "num_branches": 4,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 4
+                    },
+                    "missing_lines": [
+                        426,
+                        427,
+                        432,
+                        433,
+                        434,
+                        435,
+                        436,
+                        437,
+                        438,
+                        439,
+                        440
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            433,
+                            434
+                        ],
+                        [
+                            433,
+                            440
+                        ],
+                        [
+                            434,
+                            435
+                        ],
+                        [
+                            434,
+                            436
+                        ]
+                    ]
+                },
+                "RefundService.list": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 6,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 6,
+                        "excluded_lines": 0,
+                        "num_branches": 2,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 2
+                    },
+                    "missing_lines": [
+                        444,
+                        445,
+                        446,
+                        458,
+                        459,
+                        460
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": [
+                        [
+                            458,
+                            459
+                        ],
+                        [
+                            458,
+                            460
+                        ]
+                    ]
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        23,
+                        24,
+                        25,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        34,
+                        37,
+                        38,
+                        40,
+                        45,
+                        80,
+                        119,
+                        147,
+                        227,
+                        228,
+                        239,
+                        240,
+                        266,
+                        330,
+                        343,
+                        423,
+                        424,
+                        442
+                    ],
+                    "summary": {
+                        "covered_lines": 42,
+                        "num_statements": 42,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": []
+                }
+            },
+            "classes": {
+                "RefundSpec": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 0,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": []
+                },
+                "RefundService": {
+                    "executed_lines": [
+                        42,
+                        43,
+                        121,
+                        122,
+                        125,
+                        131,
+                        132,
+                        133,
+                        135,
+                        136,
+                        137,
+                        138,
+                        139,
+                        144,
+                        145
+                    ],
+                    "summary": {
+                        "covered_lines": 15,
+                        "num_statements": 174,
+                        "percent_covered": 7.6,
+                        "percent_covered_display": "8",
+                        "missing_lines": 159,
+                        "excluded_lines": 0,
+                        "num_branches": 76,
+                        "num_partial_branches": 0,
+                        "covered_branches": 4,
+                        "missing_branches": 72
+                    },
+                    "missing_lines": [
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        60,
+                        61,
+                        66,
+                        67,
+                        68,
+                        71,
+                        78,
+                        82,
+                        83,
+                        84,
+                        85,
+                        86,
+                        87,
+                        92,
+                        93,
+                        94,
+                        95,
+                        100,
+                        101,
+                        102,
+                        110,
+                        117,
+                        149,
+                        150,
+                        151,
+                        152,
+                        153,
+                        154,
+                        155,
+                        156,
+                        159,
+                        160,
+                        161,
+                        162,
+                        163,
+                        164,
+                        165,
+                        166,
+                        167,
+                        168,
+                        173,
+                        174,
+                        175,
+                        176,
+                        177,
+                        178,
+                        179,
+                        180,
+                        183,
+                        184,
+                        185,
+                        191,
+                        192,
+                        193,
+                        194,
+                        195,
+                        196,
+                        197,
+                        209,
+                        214,
+                        217,
+                        224,
+                        225,
+                        230,
+                        235,
+                        236,
+                        237,
+                        242,
+                        245,
+                        246,
+                        247,
+                        248,
+                        259,
+                        264,
+                        270,
+                        271,
+                        272,
+                        273,
+                        274,
+                        275,
+                        276,
+                        277,
+                        278,
+                        279,
+                        282,
+                        285,
+                        286,
+                        287,
+                        288,
+                        291,
+                        296,
+                        297,
+                        298,
+                        299,
+                        300,
+                        305,
+                        311,
+                        316,
+                        324,
+                        325,
+                        326,
+                        327,
+                        328,
+                        332,
+                        333,
+                        334,
+                        335,
+                        338,
+                        339,
+                        340,
+                        341,
+                        345,
+                        348,
+                        351,
+                        354,
+                        355,
+                        356,
+                        361,
+                        362,
+                        363,
+                        364,
+                        371,
+                        372,
+                        373,
+                        382,
+                        387,
+                        388,
+                        393,
+                        398,
+                        399,
+                        400,
+                        401,
+                        402,
+                        410,
+                        421,
+                        426,
+                        427,
+                        432,
+                        433,
+                        434,
+                        435,
+                        436,
+                        437,
+                        438,
+                        439,
+                        440,
+                        444,
+                        445,
+                        446,
+                        458,
+                        459,
+                        460
+                    ],
+                    "excluded_lines": [],
+                    "executed_branches": [
+                        [
+                            125,
+                            131
+                        ],
+                        [
+                            125,
+                            132
+                        ],
+                        [
+                            137,
+                            138
+                        ],
+                        [
+                            137,
+                            139
+                        ]
+                    ],
+                    "missing_branches": [
+                        [
+                            51,
+                            52
+                        ],
+                        [
+                            51,
+                            53
+                        ],
+                        [
+                            53,
+                            60
+                        ],
+                        [
+                            53,
+                            61
+                        ],
+                        [
+                            85,
+                            86
+                        ],
+                        [
+                            85,
+                            87
+                        ],
+                        [
+                            92,
+                            93
+                        ],
+                        [
+                            92,
+                            94
+                        ],
+                        [
+                            94,
+                            95
+                        ],
+                        [
+                            94,
+                            101
+                        ],
+                        [
+                            151,
+                            152
+                        ],
+                        [
+                            151,
+                            153
+                        ],
+                        [
+                            159,
+                            160
+                        ],
+                        [
+                            159,
+                            168
+                        ],
+                        [
+                            161,
+                            162
+                        ],
+                        [
+                            161,
+                            163
+                        ],
+                        [
+                            163,
+                            164
+                        ],
+                        [
+                            163,
+                            167
+                        ],
+                        [
+                            165,
+                            163
+                        ],
+                        [
+                            165,
+                            166
+                        ],
+                        [
+                            173,
+                            174
+                        ],
+                        [
+                            173,
+                            175
+                        ],
+                        [
+                            177,
+                            178
+                        ],
+                        [
+                            177,
+                            195
+                        ],
+                        [
+                            183,
+                            184
+                        ],
+                        [
+                            183,
+                            185
+                        ],
+                        [
+                            185,
+                            191
+                        ],
+                        [
+                            185,
+                            192
+                        ],
+                        [
+                            196,
+                            197
+                        ],
+                        [
+                            196,
+                            225
+                        ],
+                        [
+                            235,
+                            236
+                        ],
+                        [
+                            235,
+                            237
+                        ],
+                        [
+                            245,
+                            246
+                        ],
+                        [
+                            245,
+                            247
+                        ],
+                        [
+                            274,
+                            275
+                        ],
+                        [
+                            274,
+                            276
+                        ],
+                        [
+                            277,
+                            278
+                        ],
+                        [
+                            277,
+                            279
+                        ],
+                        [
+                            285,
+                            286
+                        ],
+                        [
+                            285,
+                            287
+                        ],
+                        [
+                            287,
+                            288
+                        ],
+                        [
+                            287,
+                            291
+                        ],
+                        [
+                            296,
+                            297
+                        ],
+                        [
+                            296,
+                            299
+                        ],
+                        [
+                            297,
+                            298
+                        ],
+                        [
+                            297,
+                            316
+                        ],
+                        [
+                            299,
+                            300
+                        ],
+                        [
+                            299,
+                            311
+                        ],
+                        [
+                            324,
+                            325
+                        ],
+                        [
+                            324,
+                            326
+                        ],
+                        [
+                            326,
+                            327
+                        ],
+                        [
+                            326,
+                            328
+                        ],
+                        [
+                            339,
+                            340
+                        ],
+                        [
+                            339,
+                            341
+                        ],
+                        [
+                            354,
+                            355
+                        ],
+                        [
+                            354,
+                            356
+                        ],
+                        [
+                            356,
+                            361
+                        ],
+                        [
+                            356,
+                            362
+                        ],
+                        [
+                            363,
+                            364
+                        ],
+                        [
+                            363,
+                            373
+                        ],
+                        [
+                            371,
+                            372
+                        ],
+                        [
+                            371,
+                            373
+                        ],
+                        [
+                            387,
+                            388
+                        ],
+                        [
+                            387,
+                            402
+                        ],
+                        [
+                            398,
+                            399
+                        ],
+                        [
+                            398,
+                            400
+                        ],
+                        [
+                            433,
+                            434
+                        ],
+                        [
+                            433,
+                            440
+                        ],
+                        [
+                            434,
+                            435
+                        ],
+                        [
+                            434,
+                            436
+                        ],
+                        [
+                            458,
+                            459
+                        ],
+                        [
+                            458,
+                            460
+                        ]
+                    ]
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        3,
+                        4,
+                        5,
+                        6,
+                        8,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        23,
+                        24,
+                        25,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        34,
+                        37,
+                        38,
+                        40,
+                        45,
+                        80,
+                        119,
+                        147,
+                        227,
+                        228,
+                        239,
+                        240,
+                        266,
+                        330,
+                        343,
+                        423,
+                        424,
+                        442
+                    ],
+                    "summary": {
+                        "covered_lines": 42,
+                        "num_statements": 42,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 0,
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [],
+                    "executed_branches": [],
+                    "missing_branches": []
+                }
+            }
+        }
+    },
+    "totals": {
+        "covered_lines": 57,
+        "num_statements": 216,
+        "percent_covered": 20.89041095890411,
+        "percent_covered_display": "21",
+        "missing_lines": 159,
+        "excluded_lines": 0,
+        "num_branches": 76,
+        "num_partial_branches": 0,
+        "covered_branches": 4,
+        "missing_branches": 72
+    }
+}

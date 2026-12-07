@@ -1,0 +1,24 @@
+============================= test session starts =============================
+collecting ... collected 19 items
+
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[before-7d] PASSED [  5%]
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[at-7d] PASSED [ 10%]
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[after-7d] PASSED [ 15%]
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[before-3d] PASSED [ 21%]
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[at-3d] PASSED [ 26%]
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[after-3d] PASSED [ 31%]
+lab4/test/unit/test_refund_quote.py::test_refund_fee_at_eligible_cutoffs[before-24h] PASSED [ 36%]
+lab4/test/unit/test_refund_quote.py::test_refund_is_closed_at_and_after_24_hours[at-24h] PASSED [ 42%]
+lab4/test/unit/test_refund_quote.py::test_refund_is_closed_at_and_after_24_hours[after-24h] PASSED [ 47%]
+lab4/test/unit/test_refund_quote.py::test_round_fee_before_subtracting_it[half-cent-fee-rounds-up] PASSED [ 52%]
+lab4/test/unit/test_refund_quote.py::test_round_fee_before_subtracting_it[sub-half-cent-fee-rounds-down] PASSED [ 57%]
+lab4/test/unit/test_refund_quote.py::test_ordinary_fee_uses_start_time_in_ticket_snapshot PASSED [ 63%]
+lab4/test/unit/test_refund_quote.py::test_missing_snapshot_uses_current_start_time PASSED [ 68%]
+lab4/test/unit/test_refund_quote.py::test_policy_without_postponement_uses_the_ordinary_fee PASSED [ 73%]
+lab4/test/unit/test_refund_quote.py::test_existing_tickets_qualify_for_full_refund_until_new_start[before-postponement] PASSED [ 78%]
+lab4/test/unit/test_refund_quote.py::test_existing_tickets_qualify_for_full_refund_until_new_start[at-postponement] PASSED [ 84%]
+lab4/test/unit/test_refund_quote.py::test_ticket_bought_after_postponement_uses_the_ordinary_fee PASSED [ 89%]
+lab4/test/unit/test_refund_quote.py::test_postponement_refund_ends_at_new_start[at-new-start] PASSED [ 94%]
+lab4/test/unit/test_refund_quote.py::test_postponement_refund_ends_at_new_start[after-new-start] PASSED [100%]
+
+============================= 19 passed in 2.18s ==============================
