@@ -1,0 +1,41 @@
+{
+  "amount_outcomes": {
+    "accepted": 468,
+    "business_rejected": 2032
+  },
+  "timestamp_outcomes": {
+    "accepted": 2124,
+    "business_rejected": 376
+  },
+  "unexpected_exceptions": 0,
+  "replayed_inputs": [
+    {
+      "sample": "first_input",
+      "input": "0001-01-01T12:03:00+14:00",
+      "outcome": "business_rejected",
+      "exception": "ApplicationError",
+      "message": "时间筛选换算为 UTC 后超出可表示范围，请调整日期或时区。"
+    },
+    {
+      "sample": "minimized_input",
+      "input": "0001-01-01T00:00:00+00:01",
+      "outcome": "business_rejected",
+      "exception": "ApplicationError",
+      "message": "时间筛选换算为 UTC 后超出可表示范围，请调整日期或时区。"
+    },
+    {
+      "sample": "first_input",
+      "input": "9999-12-31T19:47:00-09:46",
+      "outcome": "business_rejected",
+      "exception": "ApplicationError",
+      "message": "时间筛选换算为 UTC 后超出可表示范围，请调整日期或时区。"
+    },
+    {
+      "sample": "minimized_input",
+      "input": "9999-12-31T14:00:00-10:00",
+      "outcome": "business_rejected",
+      "exception": "ApplicationError",
+      "message": "时间筛选换算为 UTC 后超出可表示范围，请调整日期或时区。"
+    }
+  ]
+}

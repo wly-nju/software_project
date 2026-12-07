@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from uuid import uuid4
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 
 from ticketing.application.context import AccessDenied, ApplicationError, parse_uuid, write_audit
 from ticketing.application.transfers import TransferService
@@ -237,6 +237,16 @@ class RefundService(TicketWorkflow):
         return row
 
     @staticmethod
+    def successful_total_locked(connection, ticket_id: str) -> Decimal:
+        """Read current successful refunds while the caller holds the session lock."""
+        amounts = connection.scalars(
+            select(REFUNDS.c.amount)
+            .where(REFUNDS.c.ticket_id == ticket_id, REFUNDS.c.state == RefundState.SUCCEEDED)
+            .with_for_update()
+        )
+        return sum(amounts, Decimal("0"))
+
+    @staticmethod
     def create_case(connection, spec: RefundSpec) -> str:
         """Unique business keys protect repeated batch starts and repeated callbacks."""
         existing = connection.execute(
@@ -361,13 +371,7 @@ class RefundService(TicketWorkflow):
             return
         state = RefundState.SUCCEEDED if result.success else RefundState.FAILED
         if result.success:
-            already = connection.execute(
-                select(func.coalesce(func.sum(REFUNDS.c.amount), 0)).where(
-                    REFUNDS.c.ticket_id == ticket.id,
-                    REFUNDS.c.state == RefundState.SUCCEEDED,
-                    REFUNDS.c.id != refund.id,
-                )
-            ).scalar_one()
+            already = self.successful_total_locked(connection, ticket.id)
             if cents(already + refund.amount) > cents(ticket.paid_price):
                 raise StateConflict("同张票的累计退款不能超过原实付金额。")
         connection.execute(

@@ -1,0 +1,20 @@
+......Refund race: prior 7.00 + batch 3.00, receipt delivered, ticket invalidated, repeated delivery unchanged
+Refund race: synthetic event and users removed
+.Refund race: prior 7.00 + batch 3.00, receipt delivered, ticket invalidated, repeated delivery unchanged
+Refund race: synthetic event and users removed
+.....
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED lab4/test/unit/test_report_time.py::test_report_time_rejects_utc_overflow_at_input[below-utc-range]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_rejects_utc_overflow_at_input[above-utc-range]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_preserves_requested_instant[offset]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_preserves_requested_instant[assume-utc]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_preserves_requested_instant[representable-upper-edge]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_still_reports_invalid_iso_format
+PASSED lab4/test/regression/test_repairs_mysql.py::test_refund_batch_counts_success_recorded_after_snapshot[receipt-pending]
+PASSED lab4/test/regression/test_repairs_mysql.py::test_refund_batch_counts_success_recorded_after_snapshot[receipt-applied]
+PASSED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[cancelled]
+PASSED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[paused]
+PASSED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[sold-out]
+PASSED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[available]
+12 passed in 21.24s

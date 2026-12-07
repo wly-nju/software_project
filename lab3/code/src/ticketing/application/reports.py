@@ -76,12 +76,17 @@ def csv_bytes(rows: list[dict], fields=ROSTER_FIELDS) -> bytes:
 
 
 def parse_time(value: str) -> datetime:
-    """Parse time."""
+    """Validate and normalize filter timestamps before binding them to MySQL."""
     try:
         timestamp = datetime.fromisoformat(value)
-        return timestamp if timestamp.tzinfo else timestamp.replace(tzinfo=timezone.utc)
     except ValueError as exc:
         raise ApplicationError("时间筛选须使用ISO格式，建议包含+08:00或+00:00时区。") from exc
+    if timestamp.tzinfo is None:
+        return timestamp.replace(tzinfo=timezone.utc)
+    try:
+        return timestamp.astimezone(timezone.utc)
+    except OverflowError as exc:
+        raise ApplicationError("时间筛选换算为 UTC 后超出可表示范围，请调整日期或时区。") from exc
 
 
 class ReportService(TicketWorkflow):

@@ -1,0 +1,25 @@
+FF....Refund race: synthetic event and users removed
+FRefund race: synthetic event and users removed
+FFF..
+================================== FAILURES ===================================
+lab4\test\unit\test_report_time.py:17: Failed: DID NOT RAISE <class 'ticketing.application.context.ApplicationError'>
+lab4\test\unit\test_report_time.py:17: Failed: DID NOT RAISE <class 'ticketing.application.context.ApplicationError'>
+lab4\test\regression\test_repairs_mysql.py:86: AssertionError: expected 3.00 after partial refund, got 10.000000
+lab4\test\regression\test_repairs_mysql.py:86: AssertionError: expected 3.00 after partial refund, got 10.000000
+lab4\test\regression\test_repairs_mysql.py:130: AssertionError: assert True == False
+lab4\test\regression\test_repairs_mysql.py:130: AssertionError: assert True == False
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED lab4/test/unit/test_report_time.py::test_report_time_preserves_requested_instant[offset]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_preserves_requested_instant[assume-utc]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_preserves_requested_instant[representable-upper-edge]
+PASSED lab4/test/unit/test_report_time.py::test_report_time_still_reports_invalid_iso_format
+PASSED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[sold-out]
+PASSED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[available]
+FAILED lab4/test/unit/test_report_time.py::test_report_time_rejects_utc_overflow_at_input[below-utc-range]
+FAILED lab4/test/unit/test_report_time.py::test_report_time_rejects_utc_overflow_at_input[above-utc-range]
+FAILED lab4/test/regression/test_repairs_mysql.py::test_refund_batch_counts_success_recorded_after_snapshot[receipt-pending]
+FAILED lab4/test/regression/test_repairs_mysql.py::test_refund_batch_counts_success_recorded_after_snapshot[receipt-applied]
+FAILED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[cancelled]
+FAILED lab4/test/regression/test_repairs_mysql.py::test_public_availability_filter_uses_sellable_quantity[paused]
+6 failed, 6 passed in 20.94s

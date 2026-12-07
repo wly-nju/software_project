@@ -121,10 +121,12 @@ class SearchService:
                 inventory.session_room(row) for row in active if self._label(row) == "售票中"
             )
             full = bool(active) and all(inventory.session_room(row) == 0 for row in active)
-            if filters.get("status") and filters["status"] not in {
-                label,
-                "满额" if full else "有余量",
-            }:
+            statuses = {label}
+            if full:
+                statuses.add("满额")
+            if available > 0:
+                statuses.add("有余量")
+            if filters.get("status") and filters["status"] not in statuses:
                 continue
             result.append(
                 {

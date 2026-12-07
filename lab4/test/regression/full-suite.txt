@@ -1,0 +1,21 @@
+============================= test session starts =============================
+collected 172 items
+
+lab3\code\tests\test_admin_bootstrap.py .                                [  0%]
+lab3\code\tests\test_application_mysql.py ...............                [  9%]
+lab3\code\tests\test_booking_concurrency.py .....                        [ 12%]
+lab3\code\tests\test_booking_mysql.py ...............                    [ 20%]
+lab3\code\tests\test_cli.py ..                                           [ 22%]
+lab3\code\tests\test_config.py ........                                  [ 26%]
+lab3\code\tests\test_desktop.py .......                                  [ 30%]
+lab3\code\tests\test_domain.py ....................                      [ 42%]
+lab3\code\tests\test_mysql_foundation.py ............                    [ 49%]
+lab3\code\tests\test_passwords.py ......                                 [ 52%]
+lab3\code\tests\test_privacy.py ..                                       [ 54%]
+lab3\code\tests\test_workflow_edges_mysql.py ..........................  [ 69%]
+lab3\code\tests\test_workflow_units.py ......                            [ 72%]
+lab3\code\tests\test_workflows_mysql.py ......................           [ 85%]
+lab4\test\unit\test_refund_quote.py ...................                  [ 96%]
+lab4\test\unit\test_report_time.py ......                                [100%]
+
+======================= 172 passed in 283.73s (0:04:43) =======================

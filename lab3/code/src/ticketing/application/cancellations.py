@@ -3,7 +3,7 @@
 from decimal import Decimal
 from uuid import UUID, uuid4
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 
 from ticketing.application.context import AccessDenied, ApplicationError, parse_uuid, write_audit
 from ticketing.application.refunds import RefundService, RefundSpec
@@ -298,7 +298,9 @@ class CancellationService(TicketWorkflow):
             if batch.frozen_at is not None:
                 return list(
                     connection.execute(
-                        select(REFUND_CASES.c.refund_id).where(REFUND_CASES.c.batch_id == batch.id)
+                        select(REFUND_CASES.c.refund_id)
+                        .where(REFUND_CASES.c.batch_id == batch.id)
+                        .with_for_update()
                     ).scalars()
                 )
             checked_ratio = (
@@ -339,8 +341,11 @@ class CancellationService(TicketWorkflow):
                     )
                     .with_for_update()
                 ).all():
+                    # The receipt may have committed after the transaction read its batch hint.
                     known = connection.execute(
-                        select(REFUND_RESULTS).where(REFUND_RESULTS.c.refund_id == previous.id)
+                        select(REFUND_RESULTS)
+                        .where(REFUND_RESULTS.c.refund_id == previous.id)
+                        .with_for_update()
                     ).first()
                     if known:
                         service.apply_locked(connection, session, order, ticket, previous.id, actor)
@@ -363,11 +368,7 @@ class CancellationService(TicketWorkflow):
                 ratio = Decimal("100")
                 if cancelled.previous_state == TicketState.CHECKED_IN:
                     ratio = checked_ratio
-                refunded = connection.execute(
-                    select(func.coalesce(func.sum(REFUNDS.c.amount), 0)).where(
-                        REFUNDS.c.ticket_id == ticket.id, REFUNDS.c.state == RefundState.SUCCEEDED
-                    )
-                ).scalar_one()
+                refunded = service.successful_total_locked(connection, ticket.id)
                 amount = max(Decimal("0"), cents(ticket.paid_price * ratio / 100) - refunded)
                 payment = service.original_payment(connection, order.id)
                 refund_id = service.create_case(
