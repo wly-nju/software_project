@@ -1,0 +1,42 @@
+{
+  "LLM-02": {
+    "source": "baseline",
+    "file": "lab3/code/src/ticketing/application/refunds.py",
+    "line": 430,
+    "category": "退款回执与批次状态的并发冲突",
+    "related_locations": [
+      "lab3/code/src/ticketing/application/refunds.py:356",
+      "lab3/code/src/ticketing/application/refunds.py:438",
+      "lab3/code/src/ticketing/application/cancellations.py:342"
+    ],
+    "evidence": "MySQL REPEATABLE READ 下，先让取消退款批次读取批次信息，再从另一连接提交普通退款结果，随后取得场次锁。批次将原申请设为 superseded，却留下 delivered_at 为空的成功回执，同时生成了 10.00 元的取消退款记录。恢复查询仍会选中该回执，apply_locked 直接返回且 recover 增加计数。顺序执行的两种对照均未产生该状态。",
+    "verification": "test_refund_receipt_arrives_after_batch_snapshot"
+  },
+  "LLM-03": {
+    "source": "injected",
+    "injection_id": "INJ-01",
+    "file": "src/ticketing/domain/common.py",
+    "line": 22,
+    "category": "未定义名称引起运行异常",
+    "evidence": "带 UTC 时区的日期在原版通过，在变体中访问 timestamp 时抛出 NameError。",
+    "verification": "test_injected_behavior[aware-date]"
+  },
+  "LLM-04": {
+    "source": "injected",
+    "injection_id": "INJ-02",
+    "file": "src/ticketing/domain/common.py",
+    "line": 40,
+    "category": "不可达代码导致容量校验遗漏",
+    "evidence": "输入 -1 时，原版抛出 DomainError，变体在执行非负约束前直接返回。",
+    "verification": "test_injected_behavior[negative-capacity]"
+  },
+  "LLM-05": {
+    "source": "injected",
+    "injection_id": "INJ-03",
+    "file": "src/ticketing/domain/common.py",
+    "line": 32,
+    "category": "零元票金额边界错误",
+    "evidence": "原版接受 Decimal('0')，变体将零纳入拒绝条件并抛出 DomainError。",
+    "verification": "test_injected_behavior[zero-amount]"
+  }
+}

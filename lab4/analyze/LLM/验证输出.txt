@@ -1,0 +1,10 @@
+LLM-01: 600000000000.00 x 2 => 金额超出当前存储格式，拒绝自动舍入。; no order or claims
+.LLM-02 receipt-first: ordinary receipt delivered; batch refund 1.00
+.LLM-02 batch-first: ordinary case superseded; late simulation wrote no receipt
+.LLM-02 concurrent: REPEATABLE READ; superseded=true; delivered_at=NULL; batch refund 10.00
+LLM-02 concurrent: synthetic event and users removed
+.LLM-03 require_aware: baseline=accepted; injected=NameError
+.LLM-04 require_capacity: baseline=DomainError; injected=accepted
+.LLM-05 require_amount: baseline=accepted; injected=DomainError
+.
+7 passed in 16.26s

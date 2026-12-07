@@ -1,0 +1,10 @@
+{
+  "LLM-01": {
+    "source": "baseline",
+    "file": "lab3/code/src/ticketing/domain/orders.py",
+    "line": 170,
+    "category": "遗漏下单入口已有的金额校验",
+    "evidence": "BookingService.persist_order 在 booking.py 第 191 行对合计执行 require_amount，早于第 204 行的订单写入。用两个合成观演人按单价 600000000000.00 下单，应用层返回金额超出存储格式的 DomainError。按请求号和场次查询，未留下对应订单或占位。领域属性只计算金额，不负责入库。",
+    "verification": "test_order_total_guard_rejects_before_persistence"
+  }
+}
