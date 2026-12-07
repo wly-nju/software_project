@@ -1,0 +1,44 @@
+{
+  "PYL-01": {
+    "source": "baseline",
+    "file": "lab3/code/src/ticketing/application/runtime.py",
+    "line": 106,
+    "function": "Services.recover_offline",
+    "message_id": "C0301",
+    "message": "Line too long (106/100)",
+    "category": "编码规范",
+    "evidence": "该行文档字符串为 106 字符，超出 pyproject.toml 配置的 100 字符上限。此项影响源码阅读，未观察到运行异常。"
+  },
+  "PYL-02": {
+    "source": "baseline",
+    "file": "lab3/code/src/ticketing/application/changes.py",
+    "line": 267,
+    "function": "ChangeService.prepare",
+    "message_id": "R0912",
+    "message": "Too many branches (25/12)",
+    "category": "可维护性",
+    "evidence": "第 327–335 行处理时间、价格和变更明细，第 336–365 行判断历史记录是否阻止删除以及哪些明细需随场次移除。规则分属两类，却集中在同一函数；分支数量超限提示确实指向了可分离的职责。"
+  },
+  "PYL-04": {
+    "source": "injected",
+    "injection_id": "INJ-01",
+    "file": "src/ticketing/domain/common.py",
+    "line": 22,
+    "function": "require_aware",
+    "message_id": "E0602",
+    "message": "Undefined variable 'timestamp'",
+    "category": "运行时错误",
+    "evidence": "传入带 UTC 时区的 datetime，原版校验通过，植入版在 timestamp.utcoffset() 处抛出 NameError，与报告指向的未定义变量一致。"
+  },
+  "PYL-05": {
+    "source": "injected",
+    "injection_id": "INJ-02",
+    "file": "src/ticketing/domain/common.py",
+    "line": 41,
+    "function": "require_capacity",
+    "message_id": "W0101",
+    "message": "Unreachable code",
+    "category": "不可达代码导致校验遗漏",
+    "evidence": "前置的无条件 return 跳过容量校验。传入 -1，原版抛出 DomainError，植入版直接返回，和报告的不可达位置一致。"
+  }
+}

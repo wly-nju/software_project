@@ -1,0 +1,70 @@
+{
+  "commit": "9c603d7125580432650822647b414016d5ea6665",
+  "pylint_version": "4.1.4",
+  "python_version": "3.11.9",
+  "command": "python -m pylint src/ticketing --output-format=json2",
+  "pylint_exit_code": 0,
+  "pylint_stderr": "",
+  "mutated_file_sha256": "c780570a55e0ee5d1b3388bd00a5f0764921483c059904004d38ac2ce712efa3",
+  "observations": [
+    {
+      "id": "INJ-01",
+      "file": "src/ticketing/domain/common.py",
+      "function": "require_aware",
+      "baseline_result": "accepted",
+      "injected_result": "NameError",
+      "expected_message_id": "E0602",
+      "reports_at_function": [
+        {
+          "type": "error",
+          "symbol": "undefined-variable",
+          "message": "Undefined variable 'timestamp'",
+          "messageId": "E0602",
+          "confidence": "UNDEFINED",
+          "module": "ticketing.domain.common",
+          "obj": "require_aware",
+          "line": 22,
+          "column": 31,
+          "endLine": 22,
+          "endColumn": 40,
+          "path": "src/ticketing/domain/common.py",
+          "absolutePath": "<INJECTED>/src/ticketing/domain/common.py"
+        }
+      ]
+    },
+    {
+      "id": "INJ-02",
+      "file": "src/ticketing/domain/common.py",
+      "function": "require_capacity",
+      "baseline_result": "DomainError",
+      "injected_result": "accepted",
+      "expected_message_id": "W0101",
+      "reports_at_function": [
+        {
+          "type": "warning",
+          "symbol": "unreachable",
+          "message": "Unreachable code",
+          "messageId": "W0101",
+          "confidence": "HIGH",
+          "module": "ticketing.domain.common",
+          "obj": "require_capacity",
+          "line": 41,
+          "column": 4,
+          "endLine": 42,
+          "endColumn": 59,
+          "path": "src/ticketing/domain/common.py",
+          "absolutePath": "<INJECTED>/src/ticketing/domain/common.py"
+        }
+      ]
+    },
+    {
+      "id": "INJ-03",
+      "file": "src/ticketing/domain/common.py",
+      "function": "require_amount",
+      "baseline_result": "accepted",
+      "injected_result": "DomainError",
+      "expected_message_id": null,
+      "reports_at_function": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+--- a/src/ticketing/domain/common.py
++++ b/src/ticketing/domain/common.py
+@@ -21,3 +21,3 @@
+     """Reject ambiguous local timestamps before comparing or storing them."""
+-    if value.tzinfo is None or value.utcoffset() is None:
++    if value.tzinfo is None or timestamp.utcoffset() is None:
+         raise DomainError("时间必须带有时区。")
+@@ -31,3 +31,3 @@
+     """
+-    if not isinstance(value, Decimal) or not value.is_finite() or value < 0:
++    if not isinstance(value, Decimal) or not value.is_finite() or value <= 0:
+         raise DomainError("金额必须为非负、有限的Decimal值，禁止使用浮点数。")
+@@ -39,2 +39,3 @@
+     """Zero capacity is valid, but booleans and negative capacity are not."""
++    return
+     if not isinstance(value, int) or isinstance(value, bool) or value < 0:

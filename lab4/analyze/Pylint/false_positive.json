@@ -1,0 +1,12 @@
+{
+  "PYL-03": {
+    "source": "baseline",
+    "file": "lab3/code/src/ticketing/api.py",
+    "line": 95,
+    "function": "ApiHandler.route",
+    "message_id": "R0911",
+    "message": "Too many return statements (10/6)",
+    "category": "路由分发的重构提示",
+    "evidence": "十个 return 的计数准确。各 return 结束不同 HTTP 方法与路径的分发，未知请求仍在第 153 行统一抛出 ApplicationError。按当前职责和代码规模，返回点超限未暴露需要处理的重构问题。"
+  }
+}
