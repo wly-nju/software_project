@@ -1,0 +1,368 @@
+\documentclass[UTF8,zihao=5,fontset=windows]{ctexart}
+\usepackage[a4paper,top=19mm,bottom=19mm,left=22mm,right=22mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,listings}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=inkblue]{hyperref}
+\usepackage{xurl}
+\setmainfont{Times New Roman}
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\definecolor{inkblue}{HTML}{21466E}
+\definecolor{muted}{HTML}{48576B}
+\definecolor{panel}{HTML}{F3F6FA}
+\ctexset{
+  section={format=\Large\bfseries\color{inkblue},beforeskip=8pt,afterskip=7pt},
+  subsection={format=\large\bfseries,beforeskip=7pt,afterskip=4pt}
+}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\kcode}[1]{\texttt{\detokenize{#1}}}
+\lstset{
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{panel},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{inkblue!30},
+  xleftmargin=1mm,
+  xrightmargin=1mm,
+  framesep=4pt
+}
+\hypersetup{pdftitle={实验四 软件分析、测试与修复},pdfauthor={万连勇},pdfsubject={活动票务与报名系统}}
+
+\begin{document}
+\pagestyle{plain}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{35mm}
+{\Large\color{muted} 软件工程实验报告\par}
+\vspace{9mm}
+{\Huge\bfseries 实验四\par}
+\vspace{5mm}
+{\LARGE\bfseries 软件分析、测试与修复\par}
+\vspace{15mm}
+{\color{inkblue}\rule{0.65\linewidth}{0.7pt}\par}
+\vspace{11mm}
+{\LARGE\bfseries\color{inkblue} 活动票务与报名系统\par}
+\vspace{25mm}
+\begin{tabular}{r@{\hspace{8mm}}l}
+姓名 & 万连勇 \\[4mm]
+学号 & 241820015 \\[4mm]
+分析基线 & 实验三 1.0.1 \\[4mm]
+修复版本 & Git 提交 \kcode{3957b0a}
+\end{tabular}
+\vfill
+{\small 2026 年 12 月 7 日\par}
+\end{titlepage}
+
+\section{实验对象与验证范围}
+
+活动票务与报名系统采用 Python 和 Tkinter 桌面界面，使用 SQLAlchemy 访问 MySQL。实验选取与票务状态和数据一致性直接相关的业务，重点检查报名占位、收费支付、退款、候补递补、检票和公开查询。支付与退款使用应用内置模拟渠道，实库用例使用专门生成的合成资料。
+
+分析基线为实验三交付提交 \path{9c603d7125580432650822647b414016d5ea6665}。最终源码取自修复提交 \path{3957b0a94cee6eb23cb9555513bea3bd0092db02}。本机运行环境为 Windows x64、Python 3.11.9、pytest 8.4.2、SQLAlchemy 2.0.58 和 MySQL 8.0.43。GitHub Actions 使用 Ubuntu 24.04 和 Python 3.11。
+
+\subsection{实验结果概览}
+
+\noindent\begin{tabularx}{\linewidth}{L{28mm}Y}
+\toprule
+环节 & 主要结果 \\\midrule
+工具分析 & Pylint 扫描 62 个模块，原版得 38 条提示。模型核对 5 条发现。Z3 对选定的业务条件求解 10 条查询。\\
+单元测试 & 普通退票报价 19 条通过。报价函数语句覆盖 13/13，分支覆盖 4/4。\\
+集成测试 & 一组收费票流程串联 9 个应用模块。用独立数据库连接检查 13 张表，合成记录残留为 0。\\
+模糊测试 & 初次执行 5,000 次输入检查，发现 65 次 UTC 溢出，归为一处缺陷。4 条保存输入均独立复现。\\
+持续集成 & GitHub Actions 首次推送运行用时 47 秒，定义的 5 个步骤和平台的 4 个步骤均成功。\\
+修复与回归 & 修复退款并发、时间换算和余量筛选三处原生缺陷。179 条不同的回归用例全部通过。\\
+\bottomrule
+\end{tabularx}
+
+\subsection{版本与取证}
+
+原始分析输出按工具分别存放在提交包的 \kcode{analyze/}。测试脚本、输入、预期和实际输出放在 \kcode{test/}。缺陷复现、修复和回归以固定版本及运行记录相互核对。提交包中的应用源码目录为 \kcode{project/}。
+
+\noindent\begin{tabularx}{\linewidth}{L{29mm}L{29mm}Y}
+\toprule
+阶段 & 提交简号 & 内容 \\\midrule
+分析 & \kcode{688e481}、\kcode{455ec01}、\kcode{97d5ad4} & Pylint、模型分析及 Z3 原始结果。\\
+软件测试 & \kcode{f9cb753}、\kcode{6a79290}、\kcode{33ca872} & 单元测试、集成测试及模糊测试。\\
+持续集成 & \kcode{fc955de}、\kcode{fee6546} & 工作流和首次成功运行的截图与数据。\\
+缺陷修复 & \kcode{3957b0a} & 修复代码、定向回归、全量回归及模糊复测。\\
+\bottomrule
+\end{tabularx}
+
+\noindent\href{https://github.com/wly-nju/software_project}{GitHub 仓库}
+\quad\href{https://github.com/wly-nju/software_project/commit/3957b0a94cee6eb23cb9555513bea3bd0092db02}{最终被验证的代码提交}
+
+\clearpage
+\section{软件分析}
+
+\subsection{Pylint 静态扫描}
+
+在固定基线的 \path{lab3/code} 目录中运行 Pylint 4.1.4 和 Astroid 4.3.4。使用项目的 \path{pyproject.toml} 配置，并按 \kcode{json2} 格式保存诊断。原版和植入副本使用相同范围与设置。
+
+\begin{lstlisting}
+python -m pylint src/ticketing --output-format=json2 --output=../../lab4/analyze/Pylint/baseline.json
+\end{lstlisting}
+
+原版扫描 62 个模块，得到 28 条重构提示、10 条编码规范提示，评分约为 9.93/10。植入副本仍扫描 62 个模块，一共 40 条提示，新增 1 条错误和 1 条警告。复现脚本从固定 Git 提交提取副本，先执行可观察的输入验证，再扫描副本并保存三处变更补丁。
+
+\noindent\begin{tabularx}{\linewidth}{L{27mm}L{39mm}Y}
+\toprule
+核对报告 & 位置或来源 & 判定依据 \\\midrule
+C0301 & \kcode{runtime.py:106} & 文档字符串为 106 字符，超过配置上限 100，属于编码规范问题。\\
+R0912 & \kcode{changes.py:267} & \kcode{ChangeService.prepare} 有 25 个分支，集中处理明细和历史删除规则，属于可维护性问题。\\
+R0911 & \kcode{api.py:95} & 返回点计数 10/6 正确。各返回点分别结束不同路由，未知路由仍有统一处理，按重构必要性判为误报。\\
+E0602、W0101 & 植入样本 01、02 & 合法日期访问未定义变量，负容量校验被提前返回绕过，均由运行复现。\\
+\bottomrule
+\end{tabularx}
+
+三处植入缺陷中漏掉了误拒零元票的边界变更。它使用的是合法比较表达式，只有结合零元金额应通过的业务性质才能判定错误。原始扫描及逐条结果存于 \kcode{analyze/Pylint/}。
+
+\subsection{大语言模型辅助分析}
+
+用 Codex 中的 GPT-6 审查固定版本的 \kcode{common.py}、\kcode{orders.py}、\kcode{catalog.py} 和 \kcode{refunds.py}。提示词明确金额、退款舍入、状态和时间约束，要求每条发现给出源码位置、触发条件、预期、推断结果及待核对前提。第二轮用同一会话分析三个已知植入样本。完整提示词和原始发现保存在 \kcode{analyze/LLM/}。
+
+模型对原版提出两项候选。其一认为多个高价票的总价可能绕过存储上限。沿下单入口追查并实测后发现，服务会在写入前校验总额并拒绝，数据库未留下订单或占位，判为误报。其二认为取消批次可能遗留已被替换的普通退款回执。两种顺序对照运行正常，随后用两条 MySQL 连接控制读取、回执提交和取锁的时序，复现了回执未应用却生成全额取消退款记录的情况。
+
+共有 7 条核对用例通过，其中包括三个植入变体的行为探针。模型所在会话已有植入样本的先前结果，三个样本的命中属于非盲复查。
+
+\clearpage
+\section{形式化验证与工具比较}
+
+\subsection{Z3 形式化验证}
+
+使用 Z3 4.16.0，将选定代码转换为布尔和整数约束。对退款流程，以一张票、一条普通退款回执和一个取消批次为范围，建模批次读取快照、渠道回执提交、批次取得场次锁三个事件。限定事件编号互异且先读后锁。业务性质要求已记录的成功回执得到应用，取消批次金额只补足应退差额。校验函数部分读取基线与植入源码，抽取语法树中的条件并映射为日期、容量和金额约束。
+
+\begin{lstlisting}
+python -X utf8 -B lab4/analyze/Z3/verify_model.py
+\end{lstlisting}
+
+脚本先检查前提可满足，再将性质的否定交给求解器。10 条查询中 4 条为 \kcode{sat}，6 条在各自的模型范围内为 \kcode{unsat}。退款反例的顺序是先读取快照，随后提交普通退款回执，最后取得场次锁。用实付 1,000 分、已退 700 分建模，基线计算出 1,000 分的取消退款，正确差额为 300 分。该顺序与实库复现一致。将回执读取改为场次取锁后的当前状态后，同一有限模型内找不到反例。其余三个反例均来自植入样本。
+
+\subsection{真阳性、误报及漏检}
+
+\noindent\begin{tabularx}{\linewidth}{L{24mm}L{16mm}L{17mm}L{17mm}L{20mm}Y}
+\toprule
+工具 & 核对数 & 真阳性 & 误报 & 误报比例 & 判定口径 \\\midrule
+Pylint & 5 & 4 & 1 & 20\% & 两条原版的规范或可维护性问题，两条植入缺陷。\\
+GPT-6 & 5 & 4 & 1 & 20\% & 一条原版并发问题、三条植入缺陷。\\
+Z3 & 4 & 4 & 0 & 0\% & 一条原版并发反例、三个植入反例。\\
+\bottomrule
+\end{tabularx}
+
+误报比例为核对的误报数除以真阳性与误报之和。漏检单独统计。这组报告经目的性抽样，三种工具的输入范围不同，模型复查也使用了已知样本。
+
+\noindent\begin{tabularx}{\linewidth}{L{18mm}Y L{21mm}L{24mm}L{16mm}}
+\toprule
+植入编号 & 行为偏差与触发输入 & Pylint & GPT-6 & Z3 \\\midrule
+INJ-01 & 带 UTC 时区的合法日期抛出 \kcode{NameError} & 命中 & 命中 & 命中\\
+INJ-02 & 提前返回导致容量 $-1$ 被接受 & 命中 & 命中 & 命中\\
+INJ-03 & 将金额条件改为 $\leq 0$，误拒 \kcode{Decimal("0")} & 漏检 & 命中 & 命中\\
+\bottomrule
+\end{tabularx}
+
+Pylint 适合全项目快速扫描和发现结构性问题，其计数提示仍需结合职责判断。模型能提出跨函数假设，但代码范围不足时可能遗漏已有防线。Z3 适合对金额、状态和并发顺序的明确性质生成反例，结论受模型范围约束。类似项目可先用 Pylint 扫描，再用模型梳理调用链，对关键不变量建模并由实际数据库或测试重放确认。
+
+\clearpage
+\section{单元测试与覆盖率}
+
+\subsection{普通退票报价}
+
+测试对象为 \kcode{RefundService.quote_locked}，依据 \kcode{REQ-018}、\kcode{REQ-026}、\kcode{CONF-L3-005} 和 \kcode{CONF-L3-007}。采用 pytest 参数化运行 19 条用例，固定时钟为 2026 年 12 月 7 日 12:00 UTC。测试替身提供场次政策查询结果，金额计算与时间判断通过实际应用函数执行。
+
+\noindent\begin{tabularx}{\linewidth}{L{30mm}Y L{40mm}}
+\toprule
+用例组 & 输入与预期 & 实测 \\\midrule
+7 天前后 & 恰好 7 天前退 90\%。再早 1 微秒全退，再晚 1 微秒退 90\%。 & 三条通过。\\
+3 天前后 & 恰好 3 天前退 70\%。再早 1 微秒退 90\%，再晚 1 微秒退 70\%。 & 三条通过。\\
+24 小时前后 & 再早 1 微秒退 70\%。恰好提前 24 小时或再晚 1 微秒，拒绝普通退票。 & 三条通过。\\
+舍入与成交价 & 10\% 手续费下，0.05 元扣 0.01 元，0.03 元手续费舍入为 0。 & 分别实退 0.04、0.03 元。\\
+报价快照 & 优先使用下单时保存的开演时间，快照缺失时用当前开演时间。有政策但无延期仍计算普通手续费。 & 三条通过。\\
+延期全退 & 延期前或恰好延期时购票，且在新开演前申请，可全退。延期后新购按普通规则。新开演时及之后拒绝旧票的延期退款。 & 五条通过。\\
+\bottomrule
+\end{tabularx}
+
+以成交价 12.05 元为例，10\% 手续费为 1.205 元，舍入到 1.21 元，实退 10.84 元。30\% 手续费为 3.615 元，舍入到 3.62 元，实退 8.43 元。异常用例验证 \kcode{StateConflict} 及相应的时间说明。延期时间等值用例记录了基线实现包含等值的行为。
+
+\subsection{统计口径与结果}
+
+Coverage.py 7.10.7 开启分支模式。原始 \kcode{coverage.json} 在文件统计中保留函数明细。本次子功能选择报价函数第 119--145 行，以其中可执行语句和可计数的行间分支为分母。
+
+\noindent\begin{tabularx}{\linewidth}{L{37mm}L{36mm}Y}
+\toprule
+统计项 & 覆盖情况 & 说明 \\\midrule
+语句覆盖 & 13/13，100\% & 报价、延期全退、普通退款与异常拒绝均执行到。\\
+分支覆盖 & 4/4，100\% & Coverage.py 统计的四个行间跳转均执行到，复合条件的边界由独立用例核对。\\
+测试结果 & 19/19 通过 & 比例和金额使用 \kcode{Decimal} 精确比较。\\
+\bottomrule
+\end{tabularx}
+
+运行输出、用例详情和完整统计见 \kcode{test/unit/}。全文件统计还涉及退款申请、渠道投递、恢复等其他函数。
+
+\clearpage
+\section{集成测试}
+
+采用按业务流程组织的自顶向下集成，从桌面应用所调用的应用服务入口开始，所有已列模块共享同一真实 MySQL 8.0.43 库。测试活动已发布，目标场次与票种容量均为 1，票价为 10.00 元，开放候补。购票和退款发生在开演前 5 天。候补用户在递补后 1 分钟付款，检票在开演时执行。
+
+\noindent\begin{tabularx}{\linewidth}{L{23mm}L{48mm}Y}
+\toprule
+步骤 & 实际调用的模块 & 预期及实测 \\\midrule
+1. 账号与实名 & \kcode{auth.py}、\kcode{identities.py} & 两个合成账号登录。候补人登记并确认身份，首位用户具有目标活动的组织和检票权限。\\
+2. 首次购票 & \kcode{booking.py}、\kcode{payments.py} & 首单创建后有 15 分钟付款期限，付款确认后票据已报名、可出示凭证。实测占位 1/1。\\
+3. 售罄候补 & \kcode{waitlist.py} & 第二位用户直接下单被拒，订单未落库，重复候补使用同一记录，占位维持 1/1。\\
+4. 退款递补 & \kcode{refunds.py}、\kcode{waitlist.py}、\kcode{booking.py} & 首票退款中继续占位。成功退款 9.00 元后旧凭证失效，唯一占位转给递补票。\\
+5. 通知付款 & \kcode{notifications.py}、\kcode{payments.py} & 仅一条递补通知，关联待支付订单。递补用户在 15 分钟内付款并取得有效凭证。\\
+6. 检票 & \kcode{checkins.py} & 旧凭证被拒，新凭证首次扫码通过，重复扫码复用唯一有效检票记录。\\
+7. 统计审计 & \kcode{reports.py} & 已检票 1 张、已退款 1 张、候补 0、占位 1/1。CSV 导出 1 条脱敏记录，相关审计 6 条且各出现一次。\\
+\bottomrule
+\end{tabularx}
+
+本组跨 9 个不同的应用模块。数据库断言将业务接口返回和持久化状态对照，重点检查退款前后名额只能属于一张有效票，以及重复投递和扫描的幂等效果。
+
+用例结束后回滚整个合成业务事务，通过独立连接用本次标识查询 13 张表，残留记录为 0。完整调用顺序、复现命令、pytest 输出和回滚结果见 \kcode{test/integration/}。
+
+\clearpage
+\section{模糊测试}
+
+使用 Hypothesis 6.151.9 生成有业务结构的输入。金额使用随机十进制系数、指数、边界值及不支持的类型，和独立的整数比例判定对照。报表时间组合日期、时刻和时区偏移，执行 \kcode{parse_time} 与实际 MySQL 方言的 \kcode{created_at} 参数绑定。生成随机种子分别为 \kcode{20261207} 和 \kcode{20261208}，缩减使用 \kcode{20261209}。
+
+\noindent\begin{tabularx}{\linewidth}{Y L{25mm}L{25mm}L{25mm}L{24mm}}
+\toprule
+测试入口 & 输入检查 & 正常接受 & 正常拒绝 & 意外异常 \\\midrule
+金额校验 & 2,500 & 468 & 2,032 & 0\\
+报表时间转换 & 2,500 & 2,124 & 311 & 65\\
+\bottomrule
+\end{tabularx}
+
+日期异常集中在 UTC 年份边界，下界 50 次、上界 15 次。输入本身可解析，按偏移换算 UTC 后超出 Python 日期范围。实际异常为 \kcode{OverflowError: date value out of range}，位置为 \kcode{infrastructure/tables/base.py:37} 的 \kcode{UTCDateTime.process_bind_param}。脚本收集异常后继续生成，5,000 次输入检查全部结束。
+
+\noindent\begin{tabularx}{\linewidth}{L{23mm}YY}
+\toprule
+边界 & 首次发现的输入 & 缩减后的输入 \\\midrule
+下界 & \path{0001-01-01T12:03:00+14:00} & \path{0001-01-01T00:00:00+00:01}\\
+上界 & \path{9999-12-31T19:47:00-09:46} & \path{9999-12-31T14:00:00-10:00}\\
+\bottomrule
+\end{tabularx}
+
+用原解析器和参数绑定器独立重放四条输入，均复现同一个异常。修复后再次使用原策略和种子执行两组生成，金额结果一致，时间的 2,124 次接受和 376 次正常拒绝合计仍为 2,500 次，意外异常为 0。四条旧输入均在绑定前得到明确的输入错误。
+
+\begin{lstlisting}
+python -X utf8 -B lab4/test/fuzz/fuzz_inputs.py
+python -X utf8 -B lab4/test/fuzz/fuzz_inputs.py --replay lab4/test/fuzz/fuzz-results.json
+\end{lstlisting}
+
+命令在仓库根目录运行。工具版本、安装方式、原始样本和逐条复跑记录见 \kcode{test/fuzz/}，修复后重跑数据见 \kcode{test/regression/fuzz-after.json}。
+
+\clearpage
+\section{持续集成}
+
+在仓库根目录设置 \path{.github/workflows/ci.yml}。工作流名为 \kcode{Lab 4 Unit Tests}。推送到 \kcode{main} 或向它发起拉取请求时运行。作业使用 GitHub 托管的 Ubuntu 24.04，工作流令牌只读仓库内容，作业最长运行 10 分钟。
+
+\noindent\begin{tabularx}{\linewidth}{L{49mm}Y}
+\toprule
+配置步骤 & 关键作用 \\\midrule
+Check out the repository & 获取本次运行对应的提交，检出后不保留令牌。\\
+Set up Python 3.11 & 配置明确的 Python 主次版本。\\
+Install virtual display tools & 安装 Xvfb 和 xauth，支持无实体桌面环境中的 Tk 回归。\\
+Install project and test dependencies & 从 \path{lab3/code[dev]} 安装应用和 pytest 等测试依赖。\\
+Run all unit tests & 在虚拟显示环境运行 \path{lab3/code/tests} 和 \path{lab4/test/unit}。带 MySQL 标记的用例在专用实验库另行运行。\\
+\bottomrule
+\end{tabularx}
+
+配置提交 \kcode{fc955de} 的推送触发运行 1，工作流 47 秒完成，作业用时 43 秒。五个定义步骤和四个 GitHub 自动步骤均报告 \kcode{success}。本地以同一选择条件预跑了 71 条单元测试，全部通过。云端逐行日志需要登录，云端状态来自公开运行页面及接口。截图提交 \kcode{fee6546} 触发运行 2，修复提交 \kcode{3957b0a} 触发运行 3，均成功。
+
+\noindent\href{https://github.com/wly-nju/software_project/actions/runs/47762675944}{运行 1 的概要}
+\quad\href{https://github.com/wly-nju/software_project/actions/runs/47762675944/job/146440589467}{运行 1 的步骤}
+\quad\href{https://github.com/wly-nju/software_project/actions/runs/47766588365}{运行 3 的状态}
+
+完整工作流见附录 A。触发事件和逐步骤状态在 GitHub 的两个页面显示，图 1 将同一次运行的两个原始截图放在一起。未裁切截图及接口状态 JSON 一并提交在 \kcode{test/ci/}。
+
+\clearpage
+\noindent{\Large\bfseries\color{inkblue} 图 1\quad GitHub Actions 首次成功运行}\par
+\smallskip
+\noindent\includegraphics[width=\linewidth,trim=0 300bp 490bp 95bp,clip]{../test/ci/actions-summary.png}\par
+\noindent{\small\color{muted}（a）运行概要显示 Lab 4 Unit Tests、push、main 和 Success。}\par
+\medskip
+\noindent\includegraphics[width=\linewidth,trim=0 200bp 490bp 95bp,clip]{../test/ci/actions-job.png}\par
+\noindent{\small\color{muted}（b）同一次运行的作业成功，页面列出 9 个完成步骤。接口记录中各步骤结论均为 success。}
+
+\clearpage
+\section{三处原生缺陷的修复与验证}
+
+\subsection{取消退款批次漏算普通退款}
+
+\textbf{定位。} \kcode{cancellations.py:287} 启动批次，读取批次信息后取得场次锁。在 MySQL 的 \kcode{REPEATABLE READ} 隔离级别下，普通读取仍可能沿用旧快照。回执在读取和取得锁之间提交时，批次看不到它，把原申请标为已替换并生成全额退款。已投递回执也可能被金额汇总的旧快照漏算。
+
+\textbf{修复。} 场次锁内通过 \kcode{SELECT FOR UPDATE} 当前读查找回执与成功的退款。已退金额由 \path{RefundService.successful_total_locked} 统一计算。批次已冻结时也用当前读取得已生成的明细。现有退款事务、累计上限与票据失效状态继续参与判断。
+
+\textbf{前后验证。} 两条 MySQL 连接控制批次读快照之后的并发顺序，分别让普通退款回执停在待投递和已投递。原版两种时序都生成 10.00 元取消退款，修复后都先确认普通退款 7.00 元、再补退 3.00 元。重复启动和回执投递核对只保留 7.00 和 3.00 元两笔成功记录，票据仍失效。
+
+\subsection{报表的时区换算溢出}
+
+\textbf{定位。} \kcode{reports.py:78} 允许解析成功但不能换算为 UTC 的输入，MySQL 参数绑定器随后抛出 \kcode{OverflowError}。
+
+\textbf{修复。} 把 UTC 归一化和溢出处理移到报表筛选的解析入口。参数超出时间范围时返回明确的日期或时区提示，合法输入保持其实际时点。
+
+\textbf{前后验证。} 两个缩减样本在基线中通过输入校验并于绑定阶段失败。修复后两项单元边界用例通过，四个保存样本均在绑定前得到正常拒绝，复测的 2,500 次报表时间输入无意外异常。
+
+\subsection{“有余量”纳入不可售活动}
+
+\textbf{定位。} 原版 \kcode{search.py:124} 把未标为满额的活动加入“有余量”的候选条件。取消、暂停活动可售量为 0，但仍能落入筛选结果。
+
+\textbf{修复。} 统一采用待展示的当前可售数量判定，只有数量大于 0 才匹配“有余量”。原样保留具体活动状态和“满额”标签的计算口径。
+
+\textbf{前后验证。} 实库检查取消、暂停、售罄和可售四种场景。原版误纳入前两种，修复后均排除。正常有票的活动仍匹配，售罄活动仍可通过“满额”找到。
+
+\clearpage
+\section{回归结论与大模型使用心得}
+
+\subsection{回归结果}
+
+\noindent\begin{tabularx}{\linewidth}{L{35mm}L{45mm}Y}
+\toprule
+检查 & 结果 & 证据 \\\midrule
+定向前后对照 & 修复前 6 失败、6 通过。修复后 12 条全部通过。 & \kcode{test/regression/before.txt} 和 \kcode{after.txt}\\
+常规回归与单元 & 172 条全部通过，含实验三 147 条和实验四单元 25 条。 & \kcode{test/regression/full-suite.txt}\\
+实库集成与修复回归 & 7 条全部通过，含一条跨模块集成和六条实库回归。 & \path{test/regression/integration-suite.txt}\\
+模糊复查 & 5,000 次检查和 4 条保存样本复跑，意外异常为 0。 & \kcode{test/regression/fuzz-after.json}\\
+云端单元测试 & 修复提交触发的运行 3 成功。 & \href{https://github.com/wly-nju/software_project/actions/runs/47766588365}{GitHub Actions 修复后运行}\\
+\bottomrule
+\end{tabularx}
+
+两个全量套件共覆盖 179 条不同用例。修复前后的定向对照含其中的一部分，因此不重复加到总数。实库回归覆盖退款累计金额、票据状态及重复投递。跨模块集成再次通过，并确认 13 张被核对的数据表未残留本次合成数据。
+
+\subsection{使用大模型的过程与判断}
+
+大模型用于梳理关键源码、提出缺陷假设、起草测试以及整理报告。提示词提供固定版本、目标模块和业务规则，候选发现先保留原始输出，再查源码入口和数据库状态。模型把高价票总额误判为可能漏校验，说明只给领域类容易遗漏下单服务的保护。扩大调用链范围并执行超限订单，才确定它属于误报。
+
+退款候选虽然有源码依据，两种顺序执行的测试却都正常。继续分解事务的读快照、回执提交与场次锁，才能构造稳定的并发复现。修复范围也由两种实际时序决定，除了读取回执，还检查累计金额是否使用最新状态。Z3 对有限事件空间的反例补充了对时序的理解，实库回归确认实际实现行为。
+
+合适的协作顺序是先给模型明确的业务性质和代码范围，让它生成可核对的假设与测试草案，再用固定输入、原始输出、否定断言和回归日志判断结论。误报比例、覆盖率与模型边界始终附带统计范围。
+
+\subsection{提交材料}
+
+\noindent\begin{tabularx}{\linewidth}{L{37mm}Y}
+\toprule
+提交位置 & 内容 \\\midrule
+实验报告.pdf & 分析、测试、修复与 CI 工作流附录。\\
+\kcode{project/} & 修复后的项目源码、SQL 及配置模板。\\
+\kcode{analyze/} & Pylint、LLM、Z3 的工具输出、真实报告、误报及验证材料。\\
+\kcode{test/} & 单元、集成、模糊、CI 和修复回归的脚本、数据及输出。\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\appendix
+\section{完整 GitHub Actions 工作流}
+
+仓库配置路径为 \path{.github/workflows/ci.yml}。以下清单直接读取该文件。提交压缩包在 \path{test/ci/ci.yml} 保存同一份配置。
+
+\lstinputlisting[basicstyle=\footnotesize\ttfamily,numbers=left,numberstyle=\scriptsize,xleftmargin=8mm]{../../.github/workflows/ci.yml}
+
+\end{document}
