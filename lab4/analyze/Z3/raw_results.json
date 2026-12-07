@@ -1,0 +1,69 @@
+{
+  "baseline_commit": "9c603d7125580432650822647b414016d5ea6665",
+  "z3": "4.16.0",
+  "python": "3.11.9",
+  "injected_file_sha256": "c780570a55e0ee5d1b3388bd00a5f0764921483c059904004d38ac2ce712efa3",
+  "queries": [
+    {
+      "id": "REFUND-BASE",
+      "result": "sat",
+      "counterexample": {
+        "receipt_step": "1",
+        "snapshot_step": "0",
+        "lock_step": "2",
+        "ordinary_receipt_recorded": "True",
+        "ordinary_receipt_applied": "False",
+        "ordinary_case_superseded": "True",
+        "batch_refund_cents": "1000",
+        "batch_expected_cents": "300"
+      }
+    },
+    {
+      "id": "REFUND-RECEIPT-FIRST",
+      "result": "unsat"
+    },
+    {
+      "id": "REFUND-BATCH-FIRST",
+      "result": "unsat"
+    },
+    {
+      "id": "REFUND-CURRENT-READ",
+      "result": "unsat"
+    },
+    {
+      "id": "BASE-DATE",
+      "result": "unsat"
+    },
+    {
+      "id": "BASE-CAPACITY",
+      "result": "unsat"
+    },
+    {
+      "id": "BASE-AMOUNT",
+      "result": "unsat"
+    },
+    {
+      "id": "INJECTED-DATE",
+      "result": "sat",
+      "counterexample": {
+        "has_tzinfo": "True",
+        "has_valid_offset": "True",
+        "undefined_name": "True"
+      }
+    },
+    {
+      "id": "INJECTED-CAPACITY",
+      "result": "sat",
+      "counterexample": {
+        "capacity": "-1"
+      }
+    },
+    {
+      "id": "INJECTED-AMOUNT",
+      "result": "sat",
+      "counterexample": {
+        "amount_cents": "0"
+      }
+    }
+  ]
+}

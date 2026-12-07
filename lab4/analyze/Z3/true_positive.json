@@ -1,0 +1,41 @@
+{
+  "Z3-01": {
+    "source": "baseline",
+    "query": "REFUND-BASE",
+    "file": "lab3/code/src/ticketing/application/cancellations.py",
+    "line": 342,
+    "category": "退款回执与批次状态的并发冲突",
+    "evidence": "Z3 给出读取快照、回执提交、批次取锁依次发生的反例。1000 分实付、700 分普通退款的模型中，批次创建 1000 分记录，按已成功回执核算则应补 300 分。实库用例复现了同一顺序，确认回执未投递且被替换的原申请仍关联该回执。与 LLM-02 属于同一原生缺陷。",
+    "runtime_reference": "../LLM/验证输出.txt"
+  },
+  "Z3-02": {
+    "source": "injected",
+    "query": "INJECTED-DATE",
+    "injection_id": "INJ-01",
+    "file": "src/ticketing/domain/common.py",
+    "line": 22,
+    "category": "合法带时区日期访问未定义名称",
+    "evidence": "模型给出 tzinfo 和有效偏移均存在时触发未绑定变量的反例。实际 UTC 日期在原版通过，在变体抛出 NameError。",
+    "runtime_reference": "../Pylint/injection_evidence.json"
+  },
+  "Z3-03": {
+    "source": "injected",
+    "query": "INJECTED-CAPACITY",
+    "injection_id": "INJ-02",
+    "file": "src/ticketing/domain/common.py",
+    "line": 40,
+    "category": "负容量校验被提前返回跳过",
+    "evidence": "模型给出容量 -1 被接受的反例。实际输入 -1 时，原版抛出 DomainError，变体直接返回。",
+    "runtime_reference": "../Pylint/injection_evidence.json"
+  },
+  "Z3-04": {
+    "source": "injected",
+    "query": "INJECTED-AMOUNT",
+    "injection_id": "INJ-03",
+    "file": "src/ticketing/domain/common.py",
+    "line": 32,
+    "category": "零元票金额边界错误",
+    "evidence": "模型给出零分金额被拒绝的反例。实际 Decimal('0') 在原版通过，在变体抛出 DomainError。",
+    "runtime_reference": "../Pylint/injection_evidence.json"
+  }
+}
